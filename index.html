@@ -3,67 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arthur Duret — Étudiant Ingénieur Informatique</title>
-  
+  <title>Arthur Duret — Sites web pour PME et ingénierie informatique</title>
+  <meta name="description" content="Arthur Duret, président d'Universalcom et alternant ingénieur chez Airbus Helicopters. Sites web, SEO, maintenance et objets publicitaires pour les PME, près d'Aix-en-Provence." />
+  <meta name="theme-color" content="#0a111a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Arthur Duret — Sites web pour PME et ingénierie informatique" />
+  <meta property="og:description" content="Sites web, SEO, maintenance et objets publicitaires pour les PME, près d'Aix-en-Provence." />
+  <meta property="og:url" content="https://arthurduret.github.io/Portfolio/" />
+  <meta property="og:image" content="https://arthurduret.github.io/Portfolio/apercu.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://arthurduret.github.io/Portfolio/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://arthurduret.github.io/Portfolio/",
+      "url": "https://arthurduret.github.io/Portfolio/",
+      "name": "Arthur Duret",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-27",
+      "mainEntity": {
+        "@id": "https://arthurduret.github.io/Portfolio/#arthur"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://arthurduret.github.io/Portfolio/#arthur",
+      "name": "Arthur Duret",
+      "givenName": "Arthur",
+      "familyName": "Duret",
+      "url": "https://arthurduret.github.io/Portfolio/",
+      "image": "https://arthurduret.github.io/Portfolio/photo_cv.jpg",
+      "jobTitle": [
+        "Président d'Universalcom",
+        "Alternant ingénieur informatique"
+      ],
+      "description": "Président d'Universalcom, agence web pour les PME, et alternant ingénieur informatique chez Airbus Helicopters. Étudiant à CESI, à Aix-en-Provence.",
+      "worksFor": [
+        {
+          "@id": "https://arthurduret.github.io/Portfolio/#universalcom"
+        },
+        {
+          "@type": "Organization",
+          "name": "Airbus Helicopters"
+        }
+      ],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "CESI École d'Ingénieurs"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bouc-Bel-Air",
+        "postalCode": "13320",
+        "addressCountry": "FR"
+      },
+      "knowsLanguage": [
+        "fr",
+        "en",
+        "es"
+      ],
+      "knowsAbout": [
+        "Développement web",
+        "Référencement SEO",
+        "Référencement GEO",
+        "Annotation de données LiDAR",
+        "Données pour l'intelligence artificielle",
+        "Programmation orientée objet",
+        "Réseaux informatiques"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/arthur-duret",
+        "https://github.com/Arthurduret"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://arthurduret.github.io/Portfolio/#universalcom",
+      "name": "Universalcom",
+      "alternateName": "Insignes Alpha",
+      "foundingDate": "2025-11",
+      "description": "Sites web, référencement SEO et GEO, maintenance et objets publicitaires pour les PME et les TPE.",
+      "founder": {
+        "@id": "https://arthurduret.github.io/Portfolio/#arthur"
+      },
+      "email": "arthur@insignesalpha.fr",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bouc-Bel-Air",
+        "postalCode": "13320",
+        "addressCountry": "FR"
+      },
+      "areaServed": [
+        "Aix-en-Provence",
+        "Marseille"
+      ]
+    }
+  ]
+}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-  
-  <!-- Lien vers le fichier CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
 
   <!-- NAVIGATION -->
-  <nav id="navbar">
+  <nav id="navbar" aria-label="Navigation principale">
     <a href="#hero" class="nav-logo">Arthur Duret</a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
       <li><a href="#about">À propos</a></li>
       <li><a href="#projects">Projets</a></li>
-      <li><a href="#experience">Expériences</a></li>
-      <li><a href="#education">Formation</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#experience">Parcours</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- HERO SECTION -->
-  <section id="hero" class="full-width">
+  <!-- HERO -->
+  <section id="hero">
     <div class="hero-glow"></div>
 
     <div class="hero-image-container">
+      <div class="hero-portrait">
         <div class="orbit-ring"></div>
-        <div class="hero-image-shadow"></div>
-        <img src="photo_cv.jpg" alt="Arthur Duret — Portrait" class="hero-image">
-        <div class="hero-badge">Recherche Alternance</div>
+        <img src="photo_cv.jpg" alt="Portrait d'Arthur Duret" class="hero-image" width="1200" height="1600">
+        <div class="hero-badge">Président d'Universalcom</div>
+      </div>
     </div>
 
     <div class="hero-content">
-        <div class="hero-label">
-            <span>Ingénieur</span> 
-            <span class="dot"></span> 
-            <span>Informatique</span> 
-            <span class="dot"></span> 
-            <span>Entrepreneur</span>
-        </div>
-        <h1 class="hero-title">Arthur<br><span class="outline-text">Duret</span><span class="accent-dot">.</span></h1>
-        
-        <p class="hero-desc">
-            Développeur <strong>fullstack</strong> passionné, réserviste militaire et entrepreneur. 
-            Conception de solutions numériques robustes et innovantes.
-        </p>
-
-        <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explorer mes projets</a>
-            <a href="mailto:arthur.duret@arlovic.fr" class="btn btn-outline">Me contacter</a>
-        </div>
+      <div class="hero-label">
+        <span>Entrepreneur</span>
+        <span class="dot"></span>
+        <span>Alternant ingénieur</span>
+      </div>
+      <h1 class="hero-title">Arthur<br><span class="outline-text">Duret</span>.</h1>
+      <p class="hero-desc">
+        Avec <strong>Universalcom</strong>, je crée des sites web pour les PME et je les aide à être trouvées en ligne. En parallèle, je suis alternant ingénieur chez <strong>Airbus Helicopters</strong>.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Parler de votre projet</a>
+        <a href="#experience" class="btn btn-outline">Voir mon parcours</a>
+      </div>
     </div>
+  </section>
 
-    <div class="scroll-indicator">
-        <div class="mouse">
-            <div class="wheel"></div>
-        </div>
-        <span>Scroll</span>
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header reveal">
+      <h2 class="section-title">Pour votre entreprise</h2>
+      <span class="section-num">01</span>
+    </div>
+    <p class="services-intro reveal">Universalcom (ex-Insignes Alpha) est la société que je préside depuis novembre 2025. Elle s'adresse aux PME, aux TPE et aux associations, autour d'Aix-en-Provence et de Marseille.</p>
+    <div class="services-grid reveal">
+      <div class="service service-main">
+        <h3>Sites web</h3>
+        <p>Création ou refonte de votre site : un design à votre image, une lecture facile sur mobile et un moyen clair de vous contacter.</p>
+        <p class="service-price">À partir de <strong>890 € HT</strong></p>
+        <a href="mailto:arthur@insignesalpha.fr?subject=Demande%20de%20devis%20pour%20un%20site%20web" class="btn btn-primary">Demander un devis</a>
+      </div>
+      <div class="service">
+        <h3>Référencement SEO et GEO</h3>
+        <p>Un audit de votre site, puis les corrections utiles pour apparaître sur Google et dans les réponses des IA.</p>
+      </div>
+      <div class="service">
+        <h3>Maintenance</h3>
+        <p>Un suivi mensuel pour garder votre site à jour, rapide et sécurisé.</p>
+      </div>
+      <div class="service">
+        <h3>Objets publicitaires</h3>
+        <p>Goodies et objets personnalisés à vos couleurs, sous la marque Insignes Alpha.</p>
+      </div>
     </div>
   </section>
 
@@ -73,64 +194,30 @@
   <section id="about">
     <div class="section-header reveal">
       <h2 class="section-title">À propos</h2>
-      <span class="section-num">01</span>
+      <span class="section-num">02</span>
     </div>
     <div class="about-grid reveal">
       <div class="about-text">
-        <p>Étudiant en <strong>2ème année de Classe Préparatoire Intégrée</strong> à CESI École d'Ingénieurs (Aix-en-Provence), je me forme à l'architecture des réseaux, aux systèmes embarqués et au développement web.</p>
-        <p>Curieux et rigoureux, j'aime autant résoudre un problème bas-niveau en C++ que concevoir une application web fullstack. Mon parcours mêle projets techniques et engagement militaire.</p>
-        <p>En dehors du code : <strong>handball, ski, padel, randonnée</strong> — et une bonne dose d'implication associative.</p>
+        <p>Je m'appelle Arthur Duret. Je suis en <strong>première année du cycle ingénieur</strong> informatique à CESI, à Aix-en-Provence, en alternance chez <strong>Airbus Helicopters</strong>.</p>
+        <p>Chez Airbus, je prépare des données pour l'intelligence artificielle. Avec Universalcom, je conçois des sites web et des outils pour les PME. Dans les deux cas, j'aime comprendre le besoin avant de choisir la technique.</p>
+        <p>En dehors du code : <strong>handball, ski, padel, randonnée</strong>, une association automobile caritative et la réserve de l'Armée de Terre.</p>
       </div>
       <div class="about-info">
         <div class="info-block">
           <div class="info-label">Localisation</div>
-          <div class="info-value">Bouc-Bel-Air, 13320</div>
+          <div class="info-value">Bouc-Bel-Air, près d'Aix-en-Provence</div>
         </div>
         <div class="info-block">
-          <div class="info-label">Email</div>
-          <div class="info-value"><a href="mailto:arthur.duret@arlovic.fr">arthur.duret@arlovic.fr</a></div>
-        </div>
-        <div class="info-block">
-          <div class="info-label">GitHub</div>
-          <div class="info-value"><a href="https://github.com/Arthurduret" target="_blank">github.com/Arthurduret</a></div>
-        </div>
-        <div class="info-block">
-          <div class="info-label">LinkedIn</div>
-          <div class="info-value"><a href="https://linkedin.com/in/arthur-duret" target="_blank">linkedin.com/in/arthur-duret</a></div>
+          <div class="info-label">Langues</div>
+          <div class="info-value">Français, anglais (B1), espagnol (A2)</div>
         </div>
         <div class="info-block">
           <div class="info-label">Mobilité</div>
-          <div class="info-value">Permis B — Véhiculé</div>
+          <div class="info-value">Permis B, véhiculé</div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- COMPÉTENCES -->
-  <section id="skills">
-    <div class="section-header reveal">
-      <h2 class="section-title">Compétences</h2>
-      <span class="section-num">02</span>
-    </div>
-    <div class="skills-grid reveal">
-      <div class="skill-block">
-        <div class="skill-block-title">Langages</div>
-        <div class="tags">
-          <span class="tag">Python</span> <span class="tag">C</span> <span class="tag">C++</span> <span class="tag">SQL</span> <span class="tag">PHP</span> <span class="tag">JavaScript</span> <span class="tag">HTML / CSS</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <div class="skill-block-title">Méthodes & Outils</div>
-        <div class="tags">
-          <span class="tag">POO</span> <span class="tag">Principes SOLID</span> <span class="tag">UML</span> <span class="tag">Réseaux</span> <span class="tag">Agile</span> <span class="tag">I2C / UART</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <div class="skill-block-title">Environnement</div>
-        <div class="tags">
-          <span class="tag">VS Code</span> <span class="tag">Git</span> <span class="tag">Arduino</span> <span class="tag">SFML</span> <span class="tag">Suite Adobe</span>
+        <div class="info-block">
+          <div class="info-label">En ligne</div>
+          <div class="info-value"><a href="https://linkedin.com/in/arthur-duret" target="_blank" rel="noopener">LinkedIn</a> &nbsp; <a href="https://github.com/Arthurduret" target="_blank" rel="noopener">GitHub</a></div>
         </div>
       </div>
     </div>
@@ -141,8 +228,8 @@
     <!-- SECTION PROJETS -->
     <section id="projects">
     <div class="section-header reveal">
-        <h2 class="section-title">Projets d'Ingénierie</h2>
-        <span class="section-num">02</span>
+        <h2 class="section-title">Projets d'ingénierie</h2>
+        <span class="section-num">03</span>
     </div>
     
     <div class="projects-grid reveal">
@@ -164,11 +251,6 @@
             <div class="project-tags">
             <span class="tag">C++</span> <span class="tag">UML/SysML</span> <span class="tag">Low-Level</span>
             </div>
-            <!-- LIENS AJOUTÉS -->
-            <div class="project-links">
-            <a href="https://github.com/Arthurduret" target="_blank" class="btn-link">GitHub ↗</a>
-            <a href="#" class="btn-link">Documentation technique ↗</a>
-            </div>
         </div>
         </div>
 
@@ -189,10 +271,8 @@
             <div class="project-tags">
             <span class="tag">C++ Standard</span> <span class="tag">SFML</span> <span class="tag">SOLID</span>
             </div>
-            <!-- LIENS AJOUTÉS -->
             <div class="project-links">
-            <a href="https://github.com/Arthurduret" target="_blank" class="btn-link">GitHub ↗</a>
-            <a href="#" class="btn-link">Démo Vidéo ↗</a>
+            <a href="https://github.com/Arthurduret/POO/tree/main/Projet" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a>
             </div>
         </div>
         </div>
@@ -214,11 +294,6 @@
             <div class="project-tags">
             <span class="tag">Packet Tracer</span> <span class="tag">Cisco</span> <span class="tag">IPv4/IPv6</span>
             </div>
-            <!-- LIENS AJOUTÉS -->
-            <div class="project-links">
-            <a href="https://github.com/Arthurduret" target="_blank" class="btn-link">Maquette PT ↗</a>
-            <a href="#" class="btn-link">Plan d'adressage ↗</a>
-            </div>
         </div>
         </div>
 
@@ -239,10 +314,8 @@
             <div class="project-tags">
             <span class="tag">Architecture MVC</span> <span class="tag">SQL</span> <span class="tag">PHP Unit</span>
             </div>
-            <!-- LIENS AJOUTÉS -->
             <div class="project-links">
-            <a href="https://github.com/Arthurduret" target="_blank" class="btn-link">GitHub ↗</a>
-            <a href="#" class="btn-link">Maquette Figma ↗</a>
+            <a href="https://github.com/Arthurduret/Projet-Web" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a>
             </div>
         </div>
         </div>
@@ -252,213 +325,222 @@
 
   <div class="divider"></div>
 
-  <!-- SECTION EXPÉRIENCES -->
-    <section id="experience">
+  <!-- PARCOURS -->
+  <section id="experience">
     <div class="section-header reveal">
-        <h2 class="section-title">Parcours & Expériences</h2>
-        <span class="section-num">04</span>
+      <h2 class="section-title">Parcours</h2>
+      <span class="section-num">04</span>
     </div>
-
     <div class="experience-timeline">
-        
-        <!-- SOREAM / AIRBUS -->
-        <div class="exp-card reveal">
+      <div class="exp-card reveal">
         <div class="exp-aside">
-            <span class="exp-date">Avr. – Juin 2026</span>
-            <div class="exp-logo-line"></div>
+          <span class="exp-date">Depuis oct. 2026</span>
+          <div class="exp-logo-line"></div>
         </div>
         <div class="exp-main">
-            <h3 class="exp-role">Stagiaire Informatique / Data</h3>
-            <span class="exp-company">SOREAM · Mission Airbus Helicopters</span>
-            <p class="exp-summary">Immersion en environnement industriel aéronautique pour l'optimisation de données liées à l'IA.</p>
-            <ul class="exp-bullets">
-            <li><strong>Data Engineering :</strong> Annotation et préparation de datasets critiques pour des algorithmes d'Intelligence Artificielle.</li>
-            <li><strong>Assurance Qualité :</strong> Application de procédures de contrôle de données sous normes industrielles strictes.</li>
-            </ul>
-            <div class="exp-skills">
-            <span class="s-tag">Data Quality</span>
-            <span class="s-tag">IA/ML Optimization</span>
-            <span class="s-tag">Aéronautique</span>
-            </div>
+          <h3 class="exp-role">Alternant ingénieur</h3>
+          <span class="exp-company">Airbus Helicopters · Marignane</span>
+          <p class="exp-summary">Alternance de trois ans, jusqu'en 2029, avec CESI.</p>
+          <ul class="exp-bullets">
+          <li>Préparation et annotation de données LiDAR et vidéo pour des modèles d'IA de détection d'obstacles.</li>
+          <li>Intégration de pipelines d'IA sur des drones.</li>
+          </ul>
+          <div class="exp-skills">
+          <span class="s-tag">LiDAR</span>
+          <span class="s-tag">Données pour l'IA</span>
+          <span class="s-tag">Drones</span>
+          </div>
         </div>
-        </div>
+      </div>
 
-        <!-- Insignes Alpha -->
-        <div class="exp-card reveal">
+      <div class="exp-card reveal">
         <div class="exp-aside">
-            <span class="exp-date">Depuis 2024</span>
-            <div class="exp-logo-line"></div>
+          <span class="exp-date">Depuis nov. 2025</span>
+          <div class="exp-logo-line"></div>
         </div>
         <div class="exp-main">
-            <h3 class="exp-role">Président & Cofondateur</h3>
-            <span class="exp-company">Insignes Alpha · Entrepreneuriat</span>
-            <p class="exp-summary">Gestion globale d'une structure spécialisée dans la présence numérique et l'identité visuelle.</p>
-            <ul class="exp-bullets">
-            <li><strong>Stratégie Digitale :</strong> Développement et déploiement de la visibilité en ligne (Web & Réseaux Sociaux).</li>
-            <li><strong>Project Management :</strong> Direction des opérations, prise de décision stratégique et gestion de la relation client.</li>
-            </ul>
-            <div class="exp-skills">
-            <span class="s-tag">Entrepreneuriat</span>
-            <span class="s-tag">Management</span>
-            <span class="s-tag">Web Strategy</span>
-            </div>
-            <div class="project-links">
-                <div class="project-links" style="margin-top: 1rem;">
-                    <a href="https://linkedin.com/company/insignes-alpha" target="_blank" class="btn-link">Voir LinkedIn </a>
-                </div>
-                <div class="project-links" style="margin-top: 1rem;">
-                    <a href="#" target="_blank" class="btn-link">Voir l'entreprise</a>
-                </div>                
-            </div>
-
-
+          <h3 class="exp-role">Président</h3>
+          <span class="exp-company">Universalcom (ex-Insignes Alpha) · Bouc-Bel-Air</span>
+          <p class="exp-summary">Agence web pour les PME et les TPE, et objets publicitaires.</p>
+          <ul class="exp-bullets">
+          <li>Conception et développement des sites et des outils internes.</li>
+          <li>Gestion de la société avec mes associés et relation avec les clients.</li>
+          </ul>
+          <div class="exp-skills">
+          <span class="s-tag">Développement web</span>
+          <span class="s-tag">SEO</span>
+          <span class="s-tag">Gestion</span>
+          </div>
+        <div class="project-links">
+          <a href="https://linkedin.com/company/insignes-alpha" target="_blank" rel="noopener" class="btn-link">LinkedIn ↗</a>
         </div>
         </div>
-        
-        <!-- Les Bagnoles du Coeur -->
-        <div class="exp-card reveal">
+      </div>
+
+      <div class="exp-card reveal">
         <div class="exp-aside">
-            <span class="exp-date">Depuis 2024</span>
-            <div class="exp-logo-line"></div>
+          <span class="exp-date">Avr. – juin 2026</span>
+          <div class="exp-logo-line"></div>
         </div>
         <div class="exp-main">
-            <h3 class="exp-role">Président & Fondateur</h3>
-            <span class="exp-company">Association Les Bagnoles du Cœur · Caritatif</span>
-            <p class="exp-summary">Organisation d'événements caritatifs autour de la passion automobile au profit d'œuvres sociales.</p>
-            <ul class="exp-bullets">
-            <li><strong>Gestion Associative :</strong> Direction d'une équipe de 12 bénévoles et coordination logistique.</li>
-            <li><strong>Événementiel :</strong> Planification complète d'un rassemblement caritatif à Aix-la-Duranne.</li>
-            </ul>
-            <div class="exp-skills">
-            <span class="s-tag">Management d'équipe</span>
-            <span class="s-tag">Logistique</span>
-            <span class="s-tag">Relations Publiques</span>
-            </div>
-            <div class="project-links">
-                <div class="project-links" style="margin-top: 1rem;">
-                    <a href="https://linkedin.com/company/les-bagnoles-du-coeur" target="_blank" class="btn-link">Voir LinkedIn </a>
-                </div>
-                <div class="project-links" style="margin-top: 1rem;">
-                    <a href="https://lesbagnolesducoeur.ovh/" target="_blank" class="btn-link">Voir l'association </a>
-                </div>
-            </div>
-
+          <h3 class="exp-role">Stagiaire informatique et données</h3>
+          <span class="exp-company">SOREAM · en mission chez Airbus Helicopters</span>
+          <p class="exp-summary">Stage de 12 semaines sur les données d'entraînement d'une IA de détection d'obstacles.</p>
+          <ul class="exp-bullets">
+          <li>Comparaison d'outils d'annotation, puis développement d'un outil dédié aux nuages de points 3D.</li>
+          <li>Annotation de câbles et de pylônes dans des données LiDAR, et correction de données vidéo.</li>
+          </ul>
+          <div class="exp-skills">
+          <span class="s-tag">LiDAR</span>
+          <span class="s-tag">Annotation 3D</span>
+          <span class="s-tag">Qualité des données</span>
+          </div>
         </div>
-        </div>   
+      </div>
 
-        <!-- RÉSERVISTE MILITAIRE -->
-        <div class="exp-card reveal">
+      <div class="exp-card reveal">
         <div class="exp-aside">
-            <span class="exp-date">Depuis 2023</span>
-            <div class="exp-logo-line"></div>
+          <span class="exp-date">Depuis 2024</span>
+          <div class="exp-logo-line"></div>
         </div>
         <div class="exp-main">
-            <h3 class="exp-role">Réserviste Militaire (Chef d'Équipe)</h3>
-            <span class="exp-company">Armée de Terre · 21e RIMa, Fréjus</span>
-            <p class="exp-summary">Engagement opérationnel exigeant, axé sur le commandement et la résilience.</p>
-            <ul class="exp-bullets">
-            <li><strong>Leadership :</strong> Formation et encadrement en tant que chef d'équipe en situation réelle.</li>
-            <li><strong>Soft Skills :</strong> Maîtrise de soi, rigueur extrême et capacité de décision sous haute pression.</li>
-            </ul>
-            <div class="exp-skills">
-            <span class="s-tag">Commandement</span>
-            <span class="s-tag">Discipline</span>
-            <span class="s-tag">Résilience</span>
-            </div>
+          <h3 class="exp-role">Président et fondateur</h3>
+          <span class="exp-company">Les Bagnoles du Cœur · Association</span>
+          <p class="exp-summary">Événements caritatifs autour de la passion automobile.</p>
+          <ul class="exp-bullets">
+          <li>Gestion d'une équipe de 12 personnes.</li>
+          <li>Organisation d'un rassemblement caritatif à Aix-la-Duranne.</li>
+          </ul>
+          <div class="exp-skills">
+          <span class="s-tag">Événementiel</span>
+          <span class="s-tag">Gestion d'équipe</span>
+          <span class="s-tag">Logistique</span>
+          </div>
+        <div class="project-links">
+          <a href="https://linkedin.com/company/les-bagnoles-du-coeur" target="_blank" rel="noopener" class="btn-link">LinkedIn ↗</a>
+          <a href="https://lesbagnolesducoeur.ovh/" target="_blank" rel="noopener" class="btn-link">Site de l'association ↗</a>
         </div>
         </div>
+      </div>
 
+      <div class="exp-card reveal">
+        <div class="exp-aside">
+          <span class="exp-date">Depuis 2023</span>
+          <div class="exp-logo-line"></div>
+        </div>
+        <div class="exp-main">
+          <h3 class="exp-role">Réserviste, chef d'équipe</h3>
+          <span class="exp-company">Armée de Terre · 21e RIMa, Fréjus</span>
+          <p class="exp-summary">Un engagement en parallèle de mes études.</p>
+          <ul class="exp-bullets">
+          <li>Encadrement d'une équipe et participation à des missions sur le territoire national.</li>
+          <li>Formation de droniste.</li>
+          </ul>
+          <div class="exp-skills">
+          <span class="s-tag">Encadrement</span>
+          <span class="s-tag">Droniste</span>
+          <span class="s-tag">Rigueur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-aside">
+          <span class="exp-date">2022 – 2023</span>
+          <div class="exp-logo-line"></div>
+        </div>
+        <div class="exp-main">
+          <h3 class="exp-role">Assistant webmaster</h3>
+          <span class="exp-company">SOBOX Formation</span>
+          <p class="exp-summary">Ma première expérience du développement web.</p>
+          <ul class="exp-bullets">
+          <li>Participation à la conception et à la réalisation du site de l'entreprise, en HTML, CSS et PHP.</li>
+          </ul>
+          <div class="exp-skills">
+          <span class="s-tag">HTML / CSS</span>
+          <span class="s-tag">PHP</span>
+          </div>
+        </div>
+      </div>
     </div>
-    </section>
+  </section>
 
   <div class="divider"></div>
 
-  <!-- Parcours Scolaire -->
-    <section id="education">
+  <!-- FORMATION -->
+  <section id="education">
     <div class="section-header reveal">
-        <h2 class="section-title">Formation</h2>
-        <span class="section-num">05</span>
+      <h2 class="section-title">Formation</h2>
+      <span class="section-num">05</span>
     </div>
-
     <div class="edu-list reveal">
-        
-        <div class="edu-item">
-        <div class="edu-date">2024 – 2029</div>
-        <div class="edu-main">
-            <h3 class="edu-name">Diplôme d'Ingénieur — Spécialité Informatique</h3>
-            <span class="edu-school">CESI École d’Ingénieurs, Aix-en-Provence</span>
-            <p class="edu-desc">
-            Cursus axé sur l'architecture des réseaux, les systèmes embarqués, le développement web et la maîtrise de la Programmation Orientée Objet (POO).
-            </p>
+      <div class="edu-item">
+        <div class="edu-date">2026 – 2029</div>
+        <div>
+          <h3 class="edu-name">Cycle ingénieur informatique, en apprentissage</h3>
+          <span class="edu-school">CESI École d'Ingénieurs, Aix-en-Provence</span>
+          <p class="edu-desc">En alternance chez Airbus Helicopters.</p>
         </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-date">2024 – 2026</div>
+        <div>
+          <h3 class="edu-name">Classe préparatoire intégrée, spécialité informatique</h3>
+          <span class="edu-school">CESI École d'Ingénieurs, Aix-en-Provence</span>
+          <p class="edu-desc">Réseaux, systèmes embarqués, programmation orientée objet et développement web.</p>
         </div>
-
-        <div class="edu-item">
+      </div>
+      <div class="edu-item">
         <div class="edu-date">2021 – 2024</div>
-        <div class="edu-main">
-            <h3 class="edu-name">Baccalauréat Scientifique — Mention Assez Bien</h3>
-            <span class="edu-school">Lycée International Georges Duby, Luynes</span>
-            <p class="edu-desc">
-            Spécialités : Mathématiques, Physique-Chimie et NSI (Numérique et Sciences Informatiques). Option Mathématiques Expertes.
-            </p>
+        <div>
+          <h3 class="edu-name">Baccalauréat général, mention assez bien</h3>
+          <span class="edu-school">Lycée International Georges Duby, Luynes</span>
+          <p class="edu-desc">Mathématiques, physique-chimie et NSI, option mathématiques expertes.</p>
         </div>
-        </div>
-
+      </div>
     </div>
-    </section>   
+  </section>
 
-    <div class="divider"></div>
+  <div class="divider"></div>
 
-    <section id="entrepreneurship">
+  <!-- COMPÉTENCES -->
+  <section id="skills">
     <div class="section-header reveal">
-        <h2 class="section-title">Focus Entrepreneur</h2>
-        <span class="section-num">06</span>
+      <h2 class="section-title">Compétences</h2>
+      <span class="section-num">06</span>
     </div>
-
-    <div class="project-card featured reveal">
-        <div class="project-info">
-        <div class="project-header-row">
-            <h3 class="project-name">Insignes Alpha — SAS</h3>
-            <span class="project-status">Cofondateur</span>
+    <div class="skills-grid reveal">
+      <div class="skill-block">
+        <div class="skill-block-title">Langages</div>
+        <div class="tags">
+          <span class="tag">Python</span> <span class="tag">C</span> <span class="tag">C++</span> <span class="tag">SQL</span> <span class="tag">PHP</span> <span class="tag">JavaScript</span> <span class="tag">HTML / CSS</span>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start;">
-            <div>
-            <p class="project-desc">
-                <strong>Insignes Alpha</strong> est une société spécialisée dans la création d'identités visuelles tactiques et la présence numérique pour les corps constitués (Armée, Gendarmerie, Pompiers).
-            </p>
-            <p class="project-desc">
-                En tant que président, je gère le développement technique de notre plateforme, la stratégie de communication sur les réseaux sociaux, ainsi que la relation avec nos partenaires industriels. Cette expérience me permet de lier mes compétences d'ingénieur à une vision business concrète.
-            </p>
-            <div class="project-links">
-                <a href="https://insignesalpha.com" target="_blank" class="btn btn-primary">Visiter le site officiel</a>
-                <a href="https://linkedin.com/company/insignes-alpha" target="_blank" class="btn-link">Page LinkedIn ↗</a>
-            </div>
-            </div>
-            
-            <div class="project-tech-details" style="margin: 0;">
-            <span class="tech-label">Chiffres Clés & Missions</span>
-            <ul class="project-list-tech">
-                <li><strong>Secteur :</strong> Défense & Sécurité</li>
-                <li><strong>Digital :</strong> Développement Web & SEO</li>
-                <li><strong>Design :</strong> Identité visuelle Tactique</li>
-                <li><strong>Gestion :</strong> Direction de SAS</li>
-            </ul>
-            </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">Méthodes et technique</div>
+        <div class="tags">
+          <span class="tag">POO</span> <span class="tag">Principes SOLID</span> <span class="tag">UML</span> <span class="tag">Réseaux</span> <span class="tag">Agile</span> <span class="tag">I2C / UART</span>
         </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">Environnement</div>
+        <div class="tags">
+          <span class="tag">VS Code</span> <span class="tag">Git</span> <span class="tag">Arduino</span> <span class="tag">SFML</span> <span class="tag">Suite Adobe</span>
         </div>
+      </div>
     </div>
-    </section>
+  </section>
 
-    <div class="divider"></div>
+  <div class="divider"></div>
 
   <!-- CONTACT -->
   <section id="contact">
-    <h2 class="contact-title reveal">Travaillons<br>ensemble.</h2>
-    <p class="contact-sub reveal">Disponible pour une alternance 3 ans à partir de sept.–oct. 2026.</p>
+    <h2 class="contact-title reveal">Un projet&nbsp;?<br>Parlons-en.</h2>
+    <p class="contact-sub reveal">Dites-moi en quelques lignes ce que fait votre entreprise et ce dont vous avez besoin.</p>
     <div class="contact-links reveal">
-      <a href="mailto:arthur.duret@arlovic.fr" class="btn btn-primary">arthur.duret@arlovic.fr</a>
-      <a href="https://github.com/Arthurduret" target="_blank" class="btn btn-outline">GitHub</a>
-      <a href="https://linkedin.com/in/arthur-duret" target="_blank" class="btn btn-outline">LinkedIn</a>
+      <a href="mailto:arthur@insignesalpha.fr?subject=Projet%20avec%20Universalcom" class="btn btn-primary">arthur@insignesalpha.fr</a>
+      <a href="tel:+33651107801" class="btn btn-outline">06 51 10 78 01</a>
+      <a href="https://linkedin.com/in/arthur-duret" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
     </div>
   </section>
 
@@ -467,14 +549,23 @@
     <span>Bouc-Bel-Air · Aix-en-Provence</span>
   </footer>
 
-  <!-- Scripts -->
   <script>
     const navbar = document.getElementById('navbar');
+    const toggle = navbar.querySelector('.nav-toggle');
+    const setMenu = (open) => {
+      navbar.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.textContent = open ? 'Fermer' : 'Menu';
+    };
+    toggle.addEventListener('click', () => setMenu(!navbar.classList.contains('open')));
+    navbar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navbar.classList.contains('open')) { setMenu(false); toggle.focus(); }
+    });
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 20);
-    });
+    }, { passive: true });
 
-    const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -482,8 +573,8 @@
           observer.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
