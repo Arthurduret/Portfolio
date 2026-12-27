@@ -259,3 +259,15 @@ footer { padding: 3rem 4rem; border-top: 1px solid var(--border); display: flex;
   .js .reveal { opacity: 1; transform: none; }
 }
 @media (max-width: 600px) { .mini-project { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; } }
+
+/* --- MENTIONS LÉGALES --- */
+footer a { color: inherit; }
+footer a:hover { color: var(--text-main); }
+.legal { max-width: 800px; margin: 0 auto; padding: 4rem 1.8rem 6rem; }
+.legal h1 { font-family: var(--font-display); font-size: clamp(2rem, 7vw, 3rem); line-height: 1.15; margin: 2.5rem 0 1rem; }
+.legal h2 { font-family: var(--font-display); font-size: 1.4rem; margin: 3rem 0 1rem; }
+.legal p { color: var(--text-tags); margin-bottom: 1rem; }
+.legal dl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0.6rem 2rem; margin-bottom: 1rem; }
+.legal dt { color: var(--text-muted); }
+.legal p a, .legal dd a { color: var(--accent-active); }
+@media (max-width: 600px) { .legal dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .legal dd { margin-bottom: 0.8rem; } }
