@@ -230,29 +230,25 @@
     <!-- SECTION PROJETS -->
   <section id="projects">
     <div class="section-header reveal">
-      <h2 class="section-title">Projets d'école</h2>
+      <h2 class="section-title">Projets</h2>
       <span class="section-num">03</span>
     </div>
-    <p class="projects-intro reveal">Mes projets au CESI depuis 2024, la plupart menés en équipe. Les entreprises citées sont des mises en situation.</p>
+    <p class="projects-intro reveal">Mes projets au CESI depuis 2024, la plupart menés en équipe, et ceux que je développe à côté. Dans les projets d'école, les entreprises citées sont des mises en situation.</p>
+    <div class="domain-nav reveal" role="navigation" aria-label="Projets par domaine">
+      <a href="#projets-web">Web et logiciel</a>
+      <a href="#projets-reseaux">Réseaux et systèmes</a>
+      <a href="#projets-donnees">Données et IA</a>
+      <a href="#projets-embarque">Embarqué et signal</a>
+      <a href="#projets-ingenierie">Ingénierie et industrie</a>
+      <a href="#projets-associatif">Associatif</a>
+    </div>
+    <div class="domain" id="projets-web">
+    <h3 class="domain-title reveal">Web et logiciel</h3>
     <div class="projects-grid reveal">
-      <article class="project-card featured">
+      <article class="project-card">
         <div class="project-info">
           <div class="project-header-row">
-            <h3 class="project-name">NeoLink, sécuriser un système d'information</h3>
-            <span class="project-status">2026 · En cours</span>
-          </div>
-          <p class="project-desc">Refonte du système d'information d'une entreprise fictive de 75 personnes sur deux sites : réseau segmenté, annuaire Active Directory, droits par service et plan de reprise d'activité.</p>
-          <div class="project-tech-details"><ul class="project-list-tech">
-            <li><strong>Maquette :</strong> VMware, Windows Server 2022, Windows 11, Ubuntu Server</li>
-            <li><strong>Résultat :</strong> sur la maquette, partages d'un service rétablis en 10 minutes après la perte du serveur principal</li>
-          </ul></div>
-          <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">GPO</span> <span class="tag">VLAN</span> <span class="tag">Sauvegarde</span> <span class="tag">PRA</span></div>
-        </div>
-      </article>
-      <article class="project-card featured">
-        <div class="project-info">
-          <div class="project-header-row">
-            <h3 class="project-name">Plateforme de stages</h3>
+            <h4 class="project-name">Plateforme de stages</h4>
             <span class="project-status">2026 · Web</span>
           </div>
           <p class="project-desc">Application web de recherche de stages : offres, entreprises, candidatures et favoris, avec des accès différents pour les étudiants et les pilotes de promotion.</p>
@@ -267,21 +263,7 @@
       <article class="project-card">
         <div class="project-info">
           <div class="project-header-row">
-            <h3 class="project-name">FunkyTown, réseau multi-sites</h3>
-            <span class="project-status">2026 · Réseau</span>
-          </div>
-          <p class="project-desc">Conception et configuration du réseau de quatre entreprises fictives, simulé sous Cisco Packet Tracer.</p>
-          <div class="project-tech-details"><ul class="project-list-tech">
-            <li><strong>Réseau :</strong> VLAN, VTP, EtherChannel, routage inter-VLAN, tunnel IPv6, DHCP et DNS</li>
-            <li><strong>Sécurité :</strong> administration en SSH, protection des ports</li>
-          </ul></div>
-          <div class="project-tags"><span class="tag">Cisco</span> <span class="tag">Packet Tracer</span> <span class="tag">IPv4 / IPv6</span></div>
-        </div>
-      </article>
-      <article class="project-card">
-        <div class="project-info">
-          <div class="project-header-row">
-            <h3 class="project-name">Jeu de la vie</h3>
+            <h4 class="project-name">Jeu de la vie</h4>
             <span class="project-status">2025 · Logiciel</span>
           </div>
           <p class="project-desc">L'automate cellulaire de Conway en C++, avec un affichage console, une interface graphique et des cellules obstacles.</p>
@@ -293,24 +275,73 @@
           <div class="project-links"><a href="https://github.com/Arthurduret/POO/tree/main/Projet" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a></div>
         </div>
       </article>
+    </div>
+    <ul class="mini-projects reveal">
+      <li class="mini-project">
+        <span class="mini-date">2026</span>
+        <div>
+          <h4 class="mini-name">Suivi réserve</h4>
+          <p class="mini-desc">Outil personnel qui lit mes documents PDF de réserviste et suit mes jours de mission et mes paiements dans Google Sheets.</p>
+          <p class="mini-tech">JavaScript, PDF.js, API Google Drive et Sheets</p>
+          <a href="https://github.com/Arthurduret/suivi-reserve" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a>
+        </div>
+      </li>
+    </ul>
+    </div>
+    <div class="domain" id="projets-reseaux">
+    <h3 class="domain-title reveal">Réseaux et systèmes</h3>
+    <div class="projects-grid reveal">
       <article class="project-card">
         <div class="project-info">
           <div class="project-header-row">
-            <h3 class="project-name">Worldwide Weather Watcher</h3>
-            <span class="project-status">2025 · Embarqué</span>
+            <h4 class="project-name">NeoLink, sécuriser un système d'information</h4>
+            <span class="project-status">2026 · En cours</span>
           </div>
-          <p class="project-desc">Prototype de station météo pour navires : elle mesure, date, localise et enregistre les données sur carte SD.</p>
+          <p class="project-desc">Refonte du système d'information d'une entreprise fictive de 75 personnes sur deux sites : réseau segmenté, annuaire Active Directory, droits par service et plan de reprise d'activité.</p>
           <div class="project-tech-details"><ul class="project-list-tech">
-            <li><strong>Matériel :</strong> ATmega328P, horloge RTC, GPS, carte SD, capteurs météo</li>
-            <li><strong>Liaisons :</strong> SPI, I2C, UART</li>
+            <li><strong>Maquette :</strong> VMware, Windows Server 2022, Windows 11, Ubuntu Server</li>
+            <li><strong>Résultat :</strong> sur la maquette, partages d'un service rétablis en 10 minutes après la perte du serveur principal</li>
           </ul></div>
-          <div class="project-tags"><span class="tag">C++</span> <span class="tag">Arduino</span> <span class="tag">UML</span></div>
+          <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">GPO</span> <span class="tag">VLAN</span> <span class="tag">Sauvegarde</span> <span class="tag">PRA</span></div>
         </div>
       </article>
       <article class="project-card">
         <div class="project-info">
           <div class="project-header-row">
-            <h3 class="project-name">Qualité de l'air, base de données nationale</h3>
+            <h4 class="project-name">FunkyTown, réseau multi-sites</h4>
+            <span class="project-status">2026 · Réseau</span>
+          </div>
+          <p class="project-desc">Conception et configuration du réseau de quatre entreprises fictives, simulé sous Cisco Packet Tracer.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Réseau :</strong> VLAN, VTP, EtherChannel, routage inter-VLAN, tunnel IPv6, DHCP et DNS</li>
+            <li><strong>Sécurité :</strong> administration en SSH, protection des ports</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">Cisco</span> <span class="tag">Packet Tracer</span> <span class="tag">IPv4 / IPv6</span></div>
+        </div>
+      </article>
+    </div>
+    </div>
+    <div class="domain" id="projets-donnees">
+    <h3 class="domain-title reveal">Données et IA</h3>
+    <div class="projects-grid reveal">
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h4 class="project-name">Annotateur LiDAR 3D</h4>
+            <span class="project-status">2026 · Stage</span>
+          </div>
+          <p class="project-desc">Outil web pour repérer et étiqueter des câbles et des pylônes dans des nuages de points 3D, développé pendant mon stage.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Annotation :</strong> sélection au pinceau, suivi image par image, boîtes 3D orientées calculées automatiquement</li>
+            <li><strong>Export :</strong> formats Supervisely et PCD, compatibles avec CVAT</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">JavaScript</span> <span class="tag">Three.js</span> <span class="tag">LiDAR</span></div>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h4 class="project-name">Qualité de l'air, base de données nationale</h4>
             <span class="project-status">2025 · Données</span>
           </div>
           <p class="project-desc">Base de données centralisée pour une agence fictive : capteurs, relevés, agents et rapports, répartis sur les 13 régions de France métropolitaine.</p>
@@ -322,7 +353,46 @@
         </div>
       </article>
     </div>
-    <h3 class="mini-title reveal">Autres projets de première année</h3>
+    </div>
+    <div class="domain" id="projets-embarque">
+    <h3 class="domain-title reveal">Embarqué et signal</h3>
+    <div class="projects-grid reveal">
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h4 class="project-name">Worldwide Weather Watcher</h4>
+            <span class="project-status">2025 · Embarqué</span>
+          </div>
+          <p class="project-desc">Prototype de station météo pour navires : elle mesure, date, localise et enregistre les données sur carte SD.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Matériel :</strong> ATmega328P, horloge RTC, GPS, carte SD, capteurs météo</li>
+            <li><strong>Liaisons :</strong> SPI, I2C, UART</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">C++</span> <span class="tag">Arduino</span> <span class="tag">UML</span></div>
+        </div>
+      </article>
+    </div>
+    <ul class="mini-projects reveal">
+      <li class="mini-project">
+        <span class="mini-date">2025</span>
+        <div>
+          <h4 class="mini-name">Transmission d'un message codé</h4>
+          <p class="mini-desc">Programme qui transforme un texte en signal audio, puis le décode en vérifiant qu'il n'a pas été altéré.</p>
+          <p class="mini-tech">Python, codage Manchester, modulation ASK, CRC</p>
+        </div>
+      </li>
+      <li class="mini-project">
+        <span class="mini-date">2024</span>
+        <div>
+          <h4 class="mini-name">StrongBox, coffre électronique</h4>
+          <p class="mini-desc">Prototype de coffre qui reconnaît une carte à la tension qu'elle produit.</p>
+          <p class="mini-tech">Arduino, logique à transistors, Tinkercad</p>
+        </div>
+      </li>
+    </ul>
+    </div>
+    <div class="domain" id="projets-ingenierie">
+    <h3 class="domain-title reveal">Ingénierie et industrie</h3>
     <ul class="mini-projects reveal">
       <li class="mini-project">
         <span class="mini-date">2025</span>
@@ -341,14 +411,6 @@
         </div>
       </li>
       <li class="mini-project">
-        <span class="mini-date">2025</span>
-        <div>
-          <h4 class="mini-name">Transmission d'un message codé</h4>
-          <p class="mini-desc">Programme qui transforme un texte en signal audio, puis le décode en vérifiant qu'il n'a pas été altéré.</p>
-          <p class="mini-tech">Python, codage Manchester, modulation ASK, CRC</p>
-        </div>
-      </li>
-      <li class="mini-project">
         <span class="mini-date">2024</span>
         <div>
           <h4 class="mini-name">Simulateur de course automobile</h4>
@@ -356,15 +418,28 @@
           <p class="mini-tech">Python, NumPy, SciPy</p>
         </div>
       </li>
-      <li class="mini-project">
-        <span class="mini-date">2024</span>
-        <div>
-          <h4 class="mini-name">StrongBox, coffre électronique</h4>
-          <p class="mini-desc">Prototype de coffre qui reconnaît une carte à la tension qu'elle produit.</p>
-          <p class="mini-tech">Arduino, logique à transistors, Tinkercad</p>
-        </div>
-      </li>
     </ul>
+    </div>
+    <div class="domain" id="projets-associatif">
+    <h3 class="domain-title reveal">Associatif</h3>
+    <div class="projects-grid reveal">
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h4 class="project-name">Les Bagnoles du Cœur</h4>
+            <span class="project-status">Depuis 2024 · Président</span>
+          </div>
+          <p class="project-desc">Association étudiante que j'ai fondée pour organiser des événements caritatifs autour de la passion automobile.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Équipe :</strong> 12 personnes, entre communication, logistique et partenariats</li>
+            <li><strong>Événement :</strong> un rassemblement caritatif à Aix-la-Duranne</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">Gestion de projet</span> <span class="tag">Partenariats</span> <span class="tag">Événementiel</span></div>
+          <div class="project-links"><a href="https://lesbagnolesducoeur.ovh/" target="_blank" rel="noopener" class="btn-link">Voir le site ↗</a><a href="https://linkedin.com/company/les-bagnoles-du-coeur" target="_blank" rel="noopener" class="btn-link">LinkedIn ↗</a></div>
+        </div>
+      </article>
+    </div>
+    </div>
   </section>
 
   <div class="divider"></div>
