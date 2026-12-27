@@ -155,6 +155,17 @@ nav.scrolled { border-bottom: 1px solid var(--border); padding: 1rem 4rem; }
 .edu-school { display: block; font-size: 1rem; color: var(--text-muted); margin-bottom: 1.2rem; font-weight: 600; }
 .edu-desc { font-size: 1rem; color: var(--text-tags); font-weight: 300; }
 
+/* --- 9 bis. PROJETS : INTRO ET LISTE COURTE --- */
+.projects-intro { max-width: 640px; color: var(--text-tags); margin-bottom: 2.5rem; }
+.project-info { display: flex; flex-direction: column; flex-grow: 1; }
+.mini-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin: 4rem 0 1.5rem; }
+.mini-projects { list-style: none; border-top: 1px solid var(--border); }
+.mini-project { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
+.mini-date { color: var(--accent-main); font-weight: 700; font-size: 0.9rem; padding-top: 0.15rem; }
+.mini-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+.mini-desc { max-width: 70ch; font-size: 0.95rem; color: var(--text-tags); }
+.mini-tech { margin-top: 0.4rem; font-size: 0.85rem; color: var(--text-muted); }
+
 /* --- 10. COMPÉTENCES (SKILLS SECTION) --- */
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: 24px; overflow: hidden; border: 1px solid var(--border); }
 .skill-block { background: var(--bg-surface); padding: 3rem; }
@@ -240,3 +251,4 @@ footer { padding: 3rem 4rem; border-top: 1px solid var(--border); display: flex;
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+@media (max-width: 600px) { .mini-project { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; } }

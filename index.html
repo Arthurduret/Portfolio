@@ -73,7 +73,9 @@
         "Annotation de données LiDAR",
         "Données pour l'intelligence artificielle",
         "Programmation orientée objet",
-        "Réseaux informatiques"
+        "Réseaux informatiques",
+        "Administration de systèmes Windows Server",
+        "Bases de données SQL"
       ],
       "sameAs": [
         "https://www.linkedin.com/in/arthur-duret",
@@ -226,102 +228,144 @@
   <div class="divider"></div>
 
     <!-- SECTION PROJETS -->
-    <section id="projects">
+  <section id="projects">
     <div class="section-header reveal">
-        <h2 class="section-title">Projets d'ingénierie</h2>
-        <span class="section-num">03</span>
+      <h2 class="section-title">Projets d'école</h2>
+      <span class="section-num">03</span>
     </div>
-    
+    <p class="projects-intro reveal">Mes projets au CESI depuis 2024, la plupart menés en équipe. Les entreprises citées sont des mises en situation.</p>
     <div class="projects-grid reveal">
-        
-        <!-- 1. STATION MÉTÉO (IoT & Embarqué) -->
-        <div class="project-card featured">
+      <article class="project-card featured">
         <div class="project-info">
-            <div class="project-header-row">
+          <div class="project-header-row">
+            <h3 class="project-name">NeoLink, sécuriser un système d'information</h3>
+            <span class="project-status">2026 · En cours</span>
+          </div>
+          <p class="project-desc">Refonte du système d'information d'une entreprise fictive de 75 personnes sur deux sites : réseau segmenté, annuaire Active Directory, droits par service et plan de reprise d'activité.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Maquette :</strong> VMware, Windows Server 2022, Windows 11, Ubuntu Server</li>
+            <li><strong>Résultat :</strong> sur la maquette, partages d'un service rétablis en 10 minutes après la perte du serveur principal</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">GPO</span> <span class="tag">VLAN</span> <span class="tag">Sauvegarde</span> <span class="tag">PRA</span></div>
+        </div>
+      </article>
+      <article class="project-card featured">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h3 class="project-name">Plateforme de stages</h3>
+            <span class="project-status">2026 · Web</span>
+          </div>
+          <p class="project-desc">Application web de recherche de stages : offres, entreprises, candidatures et favoris, avec des accès différents pour les étudiants et les pilotes de promotion.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Serveur :</strong> PHP orienté objet, architecture MVC, MySQL</li>
+            <li><strong>Qualité :</strong> tests PHPUnit, site adapté au mobile</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">PHP</span> <span class="tag">MySQL</span> <span class="tag">JavaScript</span> <span class="tag">MVC</span></div>
+          <div class="project-links"><a href="https://github.com/Arthurduret/Projet-Web" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a></div>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h3 class="project-name">FunkyTown, réseau multi-sites</h3>
+            <span class="project-status">2026 · Réseau</span>
+          </div>
+          <p class="project-desc">Conception et configuration du réseau de quatre entreprises fictives, simulé sous Cisco Packet Tracer.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Réseau :</strong> VLAN, VTP, EtherChannel, routage inter-VLAN, tunnel IPv6, DHCP et DNS</li>
+            <li><strong>Sécurité :</strong> administration en SSH, protection des ports</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">Cisco</span> <span class="tag">Packet Tracer</span> <span class="tag">IPv4 / IPv6</span></div>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
+            <h3 class="project-name">Jeu de la vie</h3>
+            <span class="project-status">2025 · Logiciel</span>
+          </div>
+          <p class="project-desc">L'automate cellulaire de Conway en C++, avec un affichage console, une interface graphique et des cellules obstacles.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Conception :</strong> classes et polymorphisme, principes SOLID</li>
+            <li><strong>Qualité :</strong> tests unitaires</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">C++</span> <span class="tag">SFML</span> <span class="tag">SOLID</span></div>
+          <div class="project-links"><a href="https://github.com/Arthurduret/POO/tree/main/Projet" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a></div>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-header-row">
             <h3 class="project-name">Worldwide Weather Watcher</h3>
-            <span class="project-status">Système Embarqué</span>
-            </div>
-            <p class="project-desc">Prototype AIVM de surveillance climatique haute mer. Gestion de flux de données critiques et stockage sécurisé sur bus SPI/I2C.</p>
-            <div class="project-tech-details">
-            <ul class="project-list-tech">
-                <li><strong>Hardware:</strong> ATmega328P, RTC, GPS, SD.</li>
-                <li><strong>Protocoles:</strong> SPI, I2C, UART, Analog.</li>
-            </ul>
-            </div>
-            <div class="project-tags">
-            <span class="tag">C++</span> <span class="tag">UML/SysML</span> <span class="tag">Low-Level</span>
-            </div>
+            <span class="project-status">2025 · Embarqué</span>
+          </div>
+          <p class="project-desc">Prototype de station météo pour navires : elle mesure, date, localise et enregistre les données sur carte SD.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Matériel :</strong> ATmega328P, horloge RTC, GPS, carte SD, capteurs météo</li>
+            <li><strong>Liaisons :</strong> SPI, I2C, UART</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">C++</span> <span class="tag">Arduino</span> <span class="tag">UML</span></div>
         </div>
-        </div>
-
-        <!-- 2. JEU DE LA VIE (POO & Algorithmie) -->
-        <div class="project-card">
+      </article>
+      <article class="project-card">
         <div class="project-info">
-            <div class="project-header-row">
-            <h3 class="project-name">Jeu de la Vie (Conway)</h3>
-            <span class="project-status">Software POO</span>
-            </div>
-            <p class="project-desc">Automate cellulaire en C++/SFML. Application rigoureuse des principes <strong>SOLID</strong> et du polymorphisme.</p>
-            <div class="project-tech-details">
-                <ul class="project-list-tech">
-                <li><strong>Concepts:</strong> Design Patterns, Tests Unitaires.</li>
-                <li><strong>Rendu:</strong> Interface graphique interactive SFML.</li>
-                </ul>
-            </div>
-            <div class="project-tags">
-            <span class="tag">C++ Standard</span> <span class="tag">SFML</span> <span class="tag">SOLID</span>
-            </div>
-            <div class="project-links">
-            <a href="https://github.com/Arthurduret/POO/tree/main/Projet" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a>
-            </div>
+          <div class="project-header-row">
+            <h3 class="project-name">Qualité de l'air, base de données nationale</h3>
+            <span class="project-status">2025 · Données</span>
+          </div>
+          <p class="project-desc">Base de données centralisée pour une agence fictive : capteurs, relevés, agents et rapports, répartis sur les 13 régions de France métropolitaine.</p>
+          <div class="project-tech-details"><ul class="project-list-tech">
+            <li><strong>Modélisation :</strong> MCD, MLD, puis création et remplissage de 13 tables</li>
+            <li><strong>Exploitation :</strong> 12 requêtes SQL pour répondre aux besoins du client</li>
+          </ul></div>
+          <div class="project-tags"><span class="tag">SQL</span> <span class="tag">MySQL</span> <span class="tag">Merise</span></div>
         </div>
-        </div>
-
-        <!-- 3. FUNKYTOWN (Architecture Réseau) -->
-        <div class="project-card">
-        <div class="project-info">
-            <div class="project-header-row">
-            <h3 class="project-name">FunkyTown Network</h3>
-            <span class="project-status">Infrastructure</span>
-            </div>
-            <p class="project-desc">Conception d'une infrastructure multi-sites (VLAN, VTP, Etherchannel). Segmentation sécurisée pour 4 entreprises.</p>
-            <div class="project-tech-details">
-                <ul class="project-list-tech">
-                <li><strong>Routage:</strong> Inter-VLAN, Tunnel IPv6, DHCP/DNS.</li>
-                <li><strong>Sécurité:</strong> SSH, Sécurisation ports L2/L3.</li>
-                </ul>
-            </div>
-            <div class="project-tags">
-            <span class="tag">Packet Tracer</span> <span class="tag">Cisco</span> <span class="tag">IPv4/IPv6</span>
-            </div>
-        </div>
-        </div>
-
-        <!-- 4. WEB4ALL (Fullstack & Web) -->
-        <div class="project-card featured">
-        <div class="project-info">
-            <div class="project-header-row">
-            <h3 class="project-name">Plateforme de Stages</h3>
-            <span class="project-status">Fullstack Web</span>
-            </div>
-            <p class="project-desc">Application web pour les stages en architecture <strong>MVC</strong>. Gestion fine des rôles et optimisation SEO.</p>
-            <div class="project-tech-details">
-                <ul class="project-list-tech">
-                <li><strong>Backend:</strong> PHP (POO), MySQL (MCD/MLD).</li>
-                <li><strong>Frontend:</strong> Responsive Design, JS, Cookies.</li>
-                </ul>
-            </div>
-            <div class="project-tags">
-            <span class="tag">Architecture MVC</span> <span class="tag">SQL</span> <span class="tag">PHP Unit</span>
-            </div>
-            <div class="project-links">
-            <a href="https://github.com/Arthurduret/Projet-Web" target="_blank" rel="noopener" class="btn-link">Voir le code ↗</a>
-            </div>
-        </div>
-        </div>
-
+      </article>
     </div>
-    </section>
+    <h3 class="mini-title reveal">Autres projets de première année</h3>
+    <ul class="mini-projects reveal">
+      <li class="mini-project">
+        <span class="mini-date">2025</span>
+        <div>
+          <h4 class="mini-name">Production d'un boîtier de mesure de l'air</h4>
+          <p class="mini-desc">Organisation d'une ligne d'assemblage à trois postes pour 10 000 boîtiers : planning, contrôle qualité statistique et coût de revient.</p>
+          <p class="mini-tech">Excel, statistiques</p>
+        </div>
+      </li>
+      <li class="mini-project">
+        <span class="mini-date">2025</span>
+        <div>
+          <h4 class="mini-name">Habitat en conteneurs</h4>
+          <p class="mini-desc">Étude d'un logement de 20 m² : choix des poutres porteuses, bilan thermique, dimensionnement du chauffage et maquette 3D.</p>
+          <p class="mini-tech">Revit, Excel</p>
+        </div>
+      </li>
+      <li class="mini-project">
+        <span class="mini-date">2025</span>
+        <div>
+          <h4 class="mini-name">Transmission d'un message codé</h4>
+          <p class="mini-desc">Programme qui transforme un texte en signal audio, puis le décode en vérifiant qu'il n'a pas été altéré.</p>
+          <p class="mini-tech">Python, codage Manchester, modulation ASK, CRC</p>
+        </div>
+      </li>
+      <li class="mini-project">
+        <span class="mini-date">2024</span>
+        <div>
+          <h4 class="mini-name">Simulateur de course automobile</h4>
+          <p class="mini-desc">Simulation d'un parcours avec pente, looping et saut, pour comparer six voitures en tenant compte des frottements.</p>
+          <p class="mini-tech">Python, NumPy, SciPy</p>
+        </div>
+      </li>
+      <li class="mini-project">
+        <span class="mini-date">2024</span>
+        <div>
+          <h4 class="mini-name">StrongBox, coffre électronique</h4>
+          <p class="mini-desc">Prototype de coffre qui reconnaît une carte à la tension qu'elle produit.</p>
+          <p class="mini-tech">Arduino, logique à transistors, Tinkercad</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
   <div class="divider"></div>
 
@@ -519,13 +563,13 @@
       <div class="skill-block">
         <div class="skill-block-title">Méthodes et technique</div>
         <div class="tags">
-          <span class="tag">POO</span> <span class="tag">Principes SOLID</span> <span class="tag">UML</span> <span class="tag">Réseaux</span> <span class="tag">Agile</span> <span class="tag">I2C / UART</span>
+          <span class="tag">POO</span> <span class="tag">Principes SOLID</span> <span class="tag">UML</span> <span class="tag">Réseaux</span> <span class="tag">Active Directory</span> <span class="tag">Agile</span> <span class="tag">I2C / UART</span>
         </div>
       </div>
       <div class="skill-block">
         <div class="skill-block-title">Environnement</div>
         <div class="tags">
-          <span class="tag">VS Code</span> <span class="tag">Git</span> <span class="tag">Arduino</span> <span class="tag">SFML</span> <span class="tag">Suite Adobe</span>
+          <span class="tag">VS Code</span> <span class="tag">Git</span> <span class="tag">Arduino</span> <span class="tag">VMware</span> <span class="tag">Packet Tracer</span> <span class="tag">Suite Adobe</span>
         </div>
       </div>
     </div>
