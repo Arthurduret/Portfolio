@@ -682,10 +682,30 @@
   <section id="contact">
     <h2 class="contact-title reveal">Un projet&nbsp;?<br>Parlons-en.</h2>
     <p class="contact-sub reveal">Dites-moi en quelques lignes ce que fait votre entreprise et ce dont vous avez besoin.</p>
+    <form class="contact-form reveal" id="contact-form" action="https://www.universalcom.fr/api/leads" method="post" novalidate>
+      <div class="field"><label for="cf-name">Votre nom</label><input id="cf-name" name="name" autocomplete="name" required minlength="2" maxlength="120"></div>
+      <div class="field"><label for="cf-email">Votre e-mail</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="field"><label for="cf-company">Entreprise <span>(facultatif)</span></label><input id="cf-company" name="company" autocomplete="organization" maxlength="120"></div>
+      <div class="field"><label for="cf-need">Votre besoin</label>
+        <select id="cf-need" name="need" required>
+          <option value="site">Site web</option>
+          <option value="contenu-seo-geo">Référencement SEO et GEO</option>
+          <option value="objets-publicitaires">Objets publicitaires</option>
+          <option value="autre">Autre demande</option>
+        </select></div>
+      <div class="field full"><label for="cf-message">Votre message</label><textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="3000"></textarea></div>
+      <div class="cf-trap" aria-hidden="true"><label>Ne pas remplir <input name="site_web_2" tabindex="-1" autocomplete="off"></label></div>
+      <div class="full cf-end">
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+        <p>Vos réponses servent uniquement à vous recontacter. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
+        <p class="cf-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <p class="contact-or reveal">Vous préférez me joindre directement ?</p>
     <div class="contact-links reveal">
-      <a href="mailto:arthur@insignesalpha.fr?subject=Projet%20avec%20UniversalCom" class="btn btn-primary">arthur@insignesalpha.fr</a>
+      <a href="mailto:arthur@insignesalpha.fr?subject=Projet%20avec%20UniversalCom" class="btn btn-outline">arthur@insignesalpha.fr</a>
       <a href="tel:+33651107801" class="btn btn-outline">06 51 10 78 01</a>
-      <a href="https://linkedin.com/in/arthur-duret" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/arthur-duret" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
     </div>
   </section>
 
@@ -721,6 +741,42 @@
       });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Formulaire de contact : envoi au service d'UniversalCom
+    const form = document.getElementById('contact-form');
+    const statut = form.querySelector('.cf-status');
+    const bouton = form.querySelector('button');
+    const secours = ' Écrivez-moi à arthur@insignesalpha.fr.';
+    const dire = (texte, erreur) => { statut.textContent = texte; statut.classList.toggle('error', erreur); };
+    const regles = {
+      name: c => c.value.trim().length < 2 && 'Indiquez votre nom.',
+      email: c => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim()) && 'Cette adresse e-mail semble incomplète.',
+      message: c => c.value.trim().length < 10 && 'Décrivez votre demande en quelques mots.',
+    };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (bouton.disabled) return;
+      form.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+      for (const [nom, regle] of Object.entries(regles)) {
+        const champ = form.elements[nom], probleme = regle(champ);
+        if (probleme) { champ.setAttribute('aria-invalid', 'true'); champ.focus(); dire(probleme, true); return; }
+      }
+      const d = Object.fromEntries(new FormData(form));
+      for (const c in d) d[c] = d[c].trim();
+      bouton.disabled = true;
+      dire('Envoi en cours…', false);
+      try {
+        const r = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...d, website: '', budget: '', timeline: '', source: 'portfolio', offer_slug: '' }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (r.ok) { form.reset(); dire('Merci, votre message est bien arrivé. Je vous réponds par e-mail.', false); }
+        else dire((r.status === 429 ? 'Trop de messages envoyés d\'affilée. Réessayez plus tard.' : 'Le message n\'est pas parti.') + secours, true);
+      } catch { dire('Le message n\'est pas parti.' + secours, true); }
+      bouton.disabled = false;
+    });
   </script>
 </body>
 </html>

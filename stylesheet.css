@@ -203,6 +203,23 @@ nav.scrolled { border-bottom: 1px solid var(--border); padding: 1rem 4rem; }
 .contact-sub { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 4rem; font-weight: 300; }
 .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
 
+.contact-form { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; text-align: left; position: relative; }
+.contact-form .full { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.95rem; }
+.field label span { font-weight: 400; color: var(--text-muted); }
+.field input, .field select, .field textarea { width: 100%; padding: 0.9rem 1.1rem; background: var(--bg-surface); color: var(--text-main); border: 1px solid #4a6489; border-radius: 12px; font: 400 1rem var(--font-body); }
+.field select { height: 3.35rem; }
+.field textarea { resize: vertical; line-height: 1.6; }
+.field [aria-invalid] { border-color: #ff9a9a; }
+.contact-form button { font-family: inherit; }
+.cf-trap { position: absolute; left: -9999px; }
+.cf-end { display: grid; gap: 1rem; justify-items: center; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
+.cf-end a { color: var(--accent-active); }
+.cf-end button:disabled { opacity: 0.6; cursor: default; }
+.cf-status { min-height: 1.6em; font-size: 1rem; color: #8ee6b0; }
+.cf-status.error { color: #ffb0b0; }
+.contact-or { margin: 3rem 0 1.5rem; color: var(--text-muted); }
+
 footer { padding: 3rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
 
 /* --- 13. ANIMATIONS & REVEAL --- */
@@ -247,6 +264,7 @@ footer { padding: 3rem 4rem; border-top: 1px solid var(--border); display: flex;
   section { padding: 5rem 1.5rem; }
   #hero { gap: 3rem; padding: 8rem 1.5rem 4rem; overflow-x: clip; }
   #contact { padding: 6rem 1.5rem; }
+  .contact-form { grid-template-columns: minmax(0, 1fr); }
   .section-header { margin-bottom: 2.5rem; gap: 1rem; }
   .services-intro { margin-top: -1rem; }
   .services-grid { grid-template-columns: 1fr; }
