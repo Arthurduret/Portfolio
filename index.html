@@ -300,21 +300,24 @@
     <div class="domain" id="projets-reseaux">
     <h3 class="domain-title reveal">Réseaux et systèmes</h3>
     <div class="projects-grid reveal">
-      <article class="project-card">
+      <article class="project-card wide has-img">
+        <a class="project-img" href="projets/neolink-reseau.webp" target="_blank" rel="noopener"><img src="projets/neolink-reseau.webp" width="1055" height="985" loading="lazy" alt="Schéma de la maquette NeoLink : un pare-feu pfSense sépare Internet, le VPN, les postes, les deux groupes de serveurs et la DMZ"></a>
         <div class="project-info">
           <div class="project-header-row">
             <h4 class="project-name">NeoLink, sécuriser un système d'information</h4>
-            <span class="project-status">2026 · En cours</span>
+            <span class="project-status">2026 · Sécurité</span>
           </div>
-          <p class="project-desc">Refonte du système d'information d'une entreprise fictive de 75 personnes sur deux sites : réseau segmenté, annuaire Active Directory, droits par service et plan de reprise d'activité.</p>
+          <p class="project-desc">Refonte du système d'information d'une entreprise fictive de 75 personnes sur deux sites, conçue en équipe de quatre. L'essentiel du siège a été monté et testé sur une maquette de machines virtuelles.</p>
           <div class="project-tech-details"><ul class="project-list-tech">
-            <li><strong>Maquette :</strong> VMware, Windows Server 2022, Windows 11, Ubuntu Server</li>
-            <li><strong>Résultat :</strong> sur la maquette, partages d'un service rétablis en 10 minutes après la perte du serveur principal</li>
+            <li><strong>Réseau :</strong> 19 VLAN séparés par un pare-feu pfSense, 57 règles de filtrage, VPN pour le télétravail</li>
+            <li><strong>Annuaire :</strong> deux contrôleurs Active Directory, 18 stratégies de groupe, droits donnés par service</li>
+            <li><strong>Exploitation :</strong> sauvegardes, 12 scripts d'automatisation, supervision Zabbix avec alertes</li>
+            <li><strong>Résultat :</strong> service DNS arrêté volontairement sur un serveur : l'autre a pris le relais et l'alerte est partie en 47 secondes</li>
           </ul></div>
-          <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">GPO</span> <span class="tag">VLAN</span> <span class="tag">Sauvegarde</span> <span class="tag">PRA</span></div>
+          <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">pfSense</span> <span class="tag">Proxmox</span> <span class="tag">Zabbix</span> <span class="tag">Docker</span> <span class="tag">PowerShell</span></div>
         </div>
       </article>
-      <article class="project-card">
+      <article class="project-card wide">
         <div class="project-info">
           <div class="project-header-row">
             <h4 class="project-name">FunkyTown, réseau multi-sites</h4>
