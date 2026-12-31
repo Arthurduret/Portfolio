@@ -294,6 +294,11 @@ footer a:hover { color: var(--text-main); }
 .case-list li { margin-bottom: 0.5rem; }
 .case .case-who { display: inline-block; margin-bottom: 1rem; padding: 0.3rem 0.9rem; border-radius: 50px; background: var(--tag-bg); color: var(--text-tags); font-size: 0.8rem; font-weight: 700; }
 .case .case-who.mine { background: var(--accent-main); color: #06101f; }
+.case-film { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; margin: 3rem 0; }
+.case-film video { display: block; width: 100%; height: auto; border-radius: 14px; background: #f3f5f8; }
+.case-film .case-steps { font-size: 0.95rem; margin-bottom: 0; }
+.case-film .case-steps li { margin-bottom: 0.7rem; }
+@media (max-width: 900px) { .case-film { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } }
 .case-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 2.5rem 0; padding: 1.8rem 0; border-block: 1px solid var(--border); }
 .case-facts dt { color: var(--text-muted); font-size: 0.85rem; }
 .case-facts dd { font-weight: 700; }

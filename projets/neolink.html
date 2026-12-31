@@ -29,7 +29,19 @@
     <h1>NeoLink, sécuriser un système d'information</h1>
     <p class="case-lead">Refaire toute l'informatique d'une entreprise fictive de 75 personnes : les comptes, le réseau, les fichiers, la surveillance, le télétravail et les sauvegardes.</p>
     <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">GPO</span> <span class="tag">PowerShell</span> <span class="tag">pfSense</span> <span class="tag">OpenVPN</span> <span class="tag">Zabbix</span> <span class="tag">Docker</span> <span class="tag">Proxmox</span></div>
-    <figure><video controls muted playsinline preload="none" width="1280" height="720" poster="neolink-siege.webp"><source src="neolink-siege.mp4" type="video/mp4"></video><figcaption>Le siège de NeoLink ouvert étage par étage, puis relié à l'atelier. Animation 3D de notre soutenance, sans son, 15 secondes.</figcaption></figure>
+    <div class="case-film">
+      <video id="film" controls muted loop playsinline preload="metadata" width="1280" height="720" poster="neolink-siege.webp" aria-label="Animation 3D du siège de NeoLink, décrite dans le texte à côté"><source src="neolink-siege.mp4" type="video/mp4"></video>
+      <div>
+        <h2>Le projet en 15 secondes</h2>
+        <p>Pour notre soutenance, nous avons représenté NeoLink en 3D. L'animation montre ce que l'on ne voit pas d'habitude : le réseau qui traverse le bâtiment.</p>
+        <ol class="case-steps">
+          <li><strong>Le siège.</strong> 65 personnes y travaillent, sur trois niveaux.</li>
+          <li><strong>Les étages s'ouvrent.</strong> On découvre les bureaux de chaque service.</li>
+          <li><strong>Les câbles apparaissent.</strong> Chaque couleur est le réseau d'un service. Tous rejoignent la salle des serveurs, au premier étage, où le pare-feu contrôle les passages.</li>
+          <li><strong>L'atelier se connecte.</strong> Dix personnes y produisent et y testent les équipements. Le trait vert est le tunnel chiffré prévu entre les deux sites.</li>
+        </ol>
+      </div>
+    </div>
     <dl class="case-facts">
       <div><dt>Période</dt><dd>Novembre et décembre 2026</dd></div>
       <div><dt>Cadre</dt><dd>Projet d'école, CESI</dd></div>
@@ -431,5 +443,19 @@
     <span>Bouc-Bel-Air · Aix-en-Provence</span>
     <a href="../mentions-legales.html">Mentions légales</a>
   </footer>
+
+  <script>
+    // La vidéo démarre quand elle est visible et s'arrête quand on la quitte.
+    const film = document.getElementById('film');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let parLeCode = false, arretVoulu = false;
+      film.addEventListener('pause', () => { if (!parLeCode) arretVoulu = true; parLeCode = false; });
+      film.addEventListener('play', () => { arretVoulu = false; });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!arretVoulu) film.play().catch(() => {}); }
+        else if (!film.paused) { parLeCode = true; film.pause(); }
+      }, { threshold: 0.5 }).observe(film);
+    }
+  </script>
 </body>
 </html>
