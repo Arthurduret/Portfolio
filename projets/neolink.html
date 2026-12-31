@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoLink : sécuriser un système d'information — Arthur Duret</title>
+  <meta name="description" content="Projet NeoLink d'Arthur Duret : refonte et sécurisation du système d'information d'une entreprise fictive de 75 personnes. Active Directory, pfSense, Zabbix, VPN, sauvegardes.">
+  <meta name="theme-color" content="#0a111a">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="NeoLink : sécuriser un système d'information — Arthur Duret">
+  <meta property="og:description" content="Projet NeoLink d'Arthur Duret : refonte et sécurisation du système d'information d'une entreprise fictive de 75 personnes. Active Directory, pfSense, Zabbix, VPN, sauvegardes.">
+  <meta property="og:url" content="https://arthurduret.fr/projets/neolink.html">
+  <meta property="og:image" content="https://arthurduret.fr/projets/neolink-siege.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://arthurduret.fr/projets/neolink.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../stylesheet.css">
+</head>
+<body>
+  <nav class="scrolled" aria-label="Navigation principale">
+    <a href="../" class="nav-logo">Arthur Duret</a>
+    <a href="../#projects" class="btn-link">Tous les projets</a>
+  </nav>
+
+  <main class="case">
+    <h1>NeoLink, sécuriser un système d'information</h1>
+    <p class="case-lead">Refaire toute l'informatique d'une entreprise fictive de 75 personnes : les comptes, le réseau, les fichiers, la surveillance, le télétravail et les sauvegardes.</p>
+    <div class="project-tags"><span class="tag">Active Directory</span> <span class="tag">GPO</span> <span class="tag">PowerShell</span> <span class="tag">pfSense</span> <span class="tag">OpenVPN</span> <span class="tag">Zabbix</span> <span class="tag">Docker</span> <span class="tag">Proxmox</span></div>
+    <figure><video controls muted playsinline preload="none" width="1280" height="720" poster="neolink-siege.webp"><source src="neolink-siege.mp4" type="video/mp4"></video><figcaption>Le siège de NeoLink ouvert étage par étage, puis relié à l'atelier. Animation 3D de notre soutenance, sans son, 15 secondes.</figcaption></figure>
+    <dl class="case-facts">
+      <div><dt>Période</dt><dd>Novembre et décembre 2026</dd></div>
+      <div><dt>Cadre</dt><dd>Projet d'école, CESI</dd></div>
+      <div><dt>Équipe</dt><dd>Quatre personnes</dd></div>
+      <div><dt>Mon rôle</dt><dd>Annuaire et stratégies</dd></div>
+    </dl>
+    <div class="domain-nav" role="navigation" aria-label="Sommaire du projet">
+      <a href="#contexte">Contexte</a>
+      <a href="#role">Mon rôle</a>
+      <a href="#demarche">Démarche</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#annuaire">Annuaire</a>
+      <a href="#strategies">Stratégies</a>
+      <a href="#fichiers">Fichiers</a>
+      <a href="#filtrage">Filtrage</a>
+      <a href="#supervision">Supervision</a>
+      <a href="#vpn">Télétravail</a>
+      <a href="#reprise">Reprise</a>
+      <a href="#scripts">Scripts</a>
+      <a href="#resultats">Résultats</a>
+    </div>
+
+    <section id="contexte">
+      
+      <h2>Une entreprise qui a grandi plus vite que son informatique</h2>
+      <p>NeoLink Industries conçoit et entretient des équipements industriels connectés. C'est une entreprise fictive, imaginée par CESI pour ce projet. Elle est passée d'une vingtaine de personnes à 75 : 65 au siège et 10 dans un atelier distant.</p>
+      <p>Son informatique a été ajoutée au fil des besoins. Un seul serveur gère les comptes, les noms et les adresses du réseau. Les fichiers sont éparpillés, tout le monde partage le même réseau, et ce sont les utilisateurs qui signalent les pannes.</p>
+      <p>Notre mission : concevoir une nouvelle infrastructure facile à administrer, sécurisée, surveillée et documentée, puis en montrer le fonctionnement sur une maquette.</p>
+      <h3>Huit problèmes, huit réponses</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Ce qui n'allait pas</th><th scope="col">Ce que nous avons proposé</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Des droits flous, donnés personne par personne</th><td data-label="Ce que nous avons proposé">Des droits donnés à des groupes, et un journal des accès sur les dossiers sensibles</td></tr>
+        <tr><th scope="row">Des fichiers éparpillés, parfois perdus</th><td data-label="Ce que nous avons proposé">Un espace partagé unique, avec retour possible à une version précédente</td></tr>
+        <tr><th scope="row">Des comptes créés à la main</th><td data-label="Ce que nous avons proposé">Un script crée le compte et lui donne les bons accès</td></tr>
+        <tr><th scope="row">Un seul réseau pour tout le monde</th><td data-label="Ce que nous avons proposé">Un réseau séparé par service et un pare-feu entre eux</td></tr>
+        <tr><th scope="row">Aucun accès sûr à distance</th><td data-label="Ce que nous avons proposé">Un VPN qui demande un certificat et un mot de passe</td></tr>
+        <tr><th scope="row">Personne ne surveille les serveurs</th><td data-label="Ce que nous avons proposé">Une supervision qui prévient l'équipe</td></tr>
+        <tr><th scope="row">Personne ne voit l'état des sauvegardes</th><td data-label="Ce que nous avons proposé">Une alerte si aucune sauvegarde n'a réussi depuis 26 heures</td></tr>
+        <tr><th scope="row">Tout dépend d'un seul serveur</th><td data-label="Ce que nous avons proposé">Deux contrôleurs de domaine, sur deux réseaux différents</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section id="role">
+      
+      <h2>Mon rôle : systèmes et identité</h2>
+      <p>Nous étions quatre, chacun responsable d'un domaine : l'identité, le réseau, la supervision et les accès distants. J'étais chargé de l'<strong>annuaire Active Directory et des stratégies de groupe</strong> : qui a un compte, à quoi ce compte donne accès, et quelles règles s'appliquent aux postes.</p>
+      <p>Sur cette page, chaque partie indique si c'est la mienne ou celle de l'équipe.</p>
+    </section>
+
+    <section id="demarche">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Du constat à la démonstration</h2>
+      <ol class="case-steps">
+        <li><strong>Comprendre.</strong> Nous avons relevé les défauts de l'existant, puis relié chacun à un risque et à un critère : disponibilité, intégrité, confidentialité ou traçabilité.</li>
+        <li><strong>Choisir.</strong> Fin novembre, l'architecture cible était décrite : réseaux, serveurs, annuaire, droits et stratégies. Chaque choix devait être justifié.</li>
+        <li><strong>Monter.</strong> Les premières machines ont été créées sous VMware Workstation. Nous les avons ensuite importées sur un serveur Proxmox commun, toujours allumé.</li>
+        <li><strong>Se coordonner.</strong> Un site interne réunissait le schéma, les adresses, les tâches et 74 scénarios de test. Quand l'un changeait quelque chose, les trois autres le voyaient.</li>
+        <li><strong>Casser pour vérifier.</strong> En décembre, nous avons arrêté des services, tenté des accès interdits et retiré des droits, pour voir si le système réagissait comme prévu.</li>
+        <li><strong>Transmettre.</strong> Deux livrables, sur l'architecture puis sur la sécurité et l'exploitation, et une présentation avec démonstration.</li>
+      </ol>
+      <p>Une règle nous a guidés jusqu'au bout : toujours distinguer ce qui tourne dans la maquette de ce qui est seulement prévu pour l'entreprise.</p>
+    </section>
+
+    <section id="architecture">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Un seul point de passage entre les réseaux</h2>
+      <p>Chaque service a son propre réseau virtuel, appelé VLAN. Pour aller d'un réseau à un autre, il faut traverser le pare-feu. On filtre donc à un seul endroit, avec un seul jeu de règles.</p>
+      <figure class="medium"><img src="neolink-reseau.webp" width="1055" height="985" loading="lazy" alt="Le pare-feu pfSense relie Internet, le VPN, les postes, deux groupes de serveurs et la zone publique"><figcaption>La maquette du siège. Les deux annuaires sont sur deux branches différentes : si l'une tombe, l'autre reste joignable.</figcaption></figure>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Famille</th><th scope="col">Réseaux</th><th scope="col">Pourquoi les séparer</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Services</th><td data-label="Réseaux">Un par service : Direction, RH, Comptabilité, Commerce, Bureau d'études, Support, Informatique</td><td data-label="Pourquoi les séparer">Un service n'atteint pas les postes d'un autre</td></tr>
+        <tr><th scope="row">Administration</th><td data-label="Réseaux">Un réseau dédié</td><td data-label="Pourquoi les séparer">On n'administre pas les serveurs depuis le poste où on lit ses e-mails</td></tr>
+        <tr><th scope="row">Serveurs</th><td data-label="Réseaux">Annuaire, annuaire de secours, services, supervision, sauvegarde</td><td data-label="Pourquoi les séparer">Un serveur compromis n'atteint pas les autres librement</td></tr>
+        <tr><th scope="row">Zone publique (DMZ)</th><td data-label="Réseaux">Portail clients et échange de fichiers</td><td data-label="Pourquoi les séparer">Ce qui est visible d'Internet ne touche pas l'interne</td></tr>
+        <tr><th scope="row">Atelier</th><td data-label="Réseaux">Postes, bancs de test, contrôleur local</td><td data-label="Pourquoi les séparer">La production est isolée des postes</td></tr>
+        <tr><th scope="row">Invités et VPN</th><td data-label="Réseaux">Un réseau chacun</td><td data-label="Pourquoi les séparer">Internet seulement pour les invités, accès filtré pour le télétravail</td></tr>
+        </tbody></table></div>
+      <h3>Ce qui a été monté, ce qui a été conçu</h3>
+      <p>La maquette tourne sur un serveur Proxmox partagé : le pare-feu, les deux contrôleurs Windows Server 2022, la supervision sous Ubuntu et un poste Windows 10 de test. Elle porte 19 VLAN et 57 règles de filtrage.</p>
+      <p>L'atelier, la zone publique et les serveurs dédiés aux fichiers et aux sauvegardes ont été conçus et documentés, mais pas installés. Le tunnel entre le siège et l'atelier a été vérifié dans un simulateur.</p>
+      <h3>Nos réflexions</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">La question</th><th scope="col">Notre choix</th><th scope="col">Pourquoi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Où faire passer le trafic entre les services ?</th><td data-label="Notre choix">Par le pare-feu, et pas par le commutateur central</td><td data-label="Pourquoi">Un seul endroit où filtrer, et où lire qui parle à qui</td></tr>
+        <tr><th scope="row">Une zone publique sur le même commutateur ?</th><td data-label="Notre choix">Non, un commutateur à part</td><td data-label="Pourquoi">Une erreur de configuration peut relier deux réseaux virtuels. Entre deux appareils séparés, il faut tirer un câble</td></tr>
+        <tr><th scope="row">Doubler tout le matériel ?</th><td data-label="Notre choix">Non, seulement ce qui bloque tout le monde</td><td data-label="Pourquoi">Pour 75 personnes, un commutateur de rechange déjà configuré suffit</td></tr>
+        <tr><th scope="row">Que devient l'atelier si la liaison tombe ?</th><td data-label="Notre choix">Il garde un contrôleur local, en lecture seule</td><td data-label="Pourquoi">Les dix personnes ouvrent encore leur session, et un vol du serveur expose moins de mots de passe</td></tr>
+        <tr><th scope="row">Comment lire une adresse sans tableau ?</th><td data-label="Notre choix">Le numéro du réseau est dans l'adresse</td><td data-label="Pourquoi">192.168.20.x, c'est le réseau 20, donc les RH</td></tr>
+        </tbody></table></div>
+      <p>La limite assumée : le pare-feu est lui-même un point de panne unique. La cible prévoit une paire.</p>
+    </section>
+
+    <section id="annuaire">
+      <p class="case-who mine">Ma partie</p>
+      <h2>Un annuaire qui ressemble à l'entreprise</h2>
+      <p>L'annuaire Active Directory contient tous les comptes de l'entreprise. Je l'ai organisé pour qu'un nouvel administrateur s'y retrouve : une branche par service, une pour les ordinateurs, une pour les serveurs, et une branche à part pour les comptes d'administration.</p>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Dans la maquette</th><th scope="col">Nombre</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Contrôleurs de domaine</th><td data-label="Nombre">2</td></tr>
+        <tr><th scope="row">Unités d'organisation</th><td data-label="Nombre">24</td></tr>
+        <tr><th scope="row">Comptes de salariés</th><td data-label="Nombre">75</td></tr>
+        <tr><th scope="row">Comptes d'administration nominatifs</th><td data-label="Nombre">12</td></tr>
+        <tr><th scope="row">Groupes</th><td data-label="Nombre">40</td></tr>
+        <tr><th scope="row">Stratégies de groupe</th><td data-label="Nombre">18</td></tr>
+        </tbody></table></div>
+      <h3>Les droits vont aux groupes, pas aux personnes</h3>
+      <p>C'est la méthode AGDLP. Une personne entre dans le groupe de son service. Ce groupe entre dans un groupe de droits, et seul ce dernier est posé sur le dossier.</p>
+      <ol class="case-flow">
+        <li><strong>Une personne</strong>une assistante RH</li>
+        <li><strong>Son service</strong><code>GG-RH</code></li>
+        <li><strong>Un droit</strong><code>GDL_DATA-RH_RW</code></li>
+        <li><strong>Un dossier</strong>RH, en modification</li>
+      </ol>
+      <p>Quelqu'un change de service ? On change son groupe, jamais le dossier. Et le nom du groupe suffit pour savoir ce qu'il autorise.</p>
+      <h3>Une arrivée, une ligne, un script</h3>
+      <p>Pour une nouvelle salariée, on ajoute une ligne dans un fichier. Un script PowerShell crée son compte, le range au bon endroit et le met dans le bon groupe. Le même script peut être relancé sans risque : s'il ne propose aucun changement, l'annuaire est conforme.</p>
+      <h3>Séparer les niveaux d'administration</h3>
+      <ul class="case-list">
+        <li>Aucun salarié n'est administrateur avec son compte de tous les jours, informaticiens compris.</li>
+        <li>Un administrateur du domaine ne peut pas ouvrir de session sur un poste ordinaire : ses identifiants n'y traînent donc pas.</li>
+        <li>Le support peut réinitialiser le mot de passe d'un salarié, mais pas celui d'un administrateur.</li>
+      </ul>
+      <h3>Nos réflexions</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">La question</th><th scope="col">Notre choix</th><th scope="col">Pourquoi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Un domaine à part pour l'atelier ?</th><td data-label="Notre choix">Non, un seul domaine</td><td data-label="Pourquoi">Une seule équipe informatique, une seule politique : un second domaine doublerait les serveurs pour dix personnes</td></tr>
+        <tr><th scope="row">Où ranger les comptes d'administration ?</th><td data-label="Notre choix">Dans une branche séparée, à la racine</td><td data-label="Pourquoi">Une délégation donnée sur les salariés ne peut pas descendre jusqu'à eux</td></tr>
+        <tr><th scope="row">Quand créer une nouvelle branche ?</th><td data-label="Notre choix">Seulement si elle reçoit une règle différente ou si on la confie à quelqu'un</td><td data-label="Pourquoi">Sinon, l'arborescence grossit sans servir</td></tr>
+        <tr><th scope="row">Et si un compte est créé au mauvais endroit ?</th><td data-label="Notre choix">Il arrive dans la branche des comptes désactivés</td><td data-label="Pourquoi">Un oubli donne un compte inutilisable, pas un compte actif que personne ne surveille</td></tr>
+        <tr><th scope="row">Et si on efface un compte par erreur ?</th><td data-label="Notre choix">La corbeille de l'annuaire est activée</td><td data-label="Pourquoi">Le compte revient avec ses groupes</td></tr>
+        </tbody></table></div>
+      <details class="case-more"><summary>Voir l'arborescence de l'annuaire</summary>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Branche</th><th scope="col">Contenu</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Administration</th><td data-label="Contenu">12 comptes d'administration, 5 groupes de délégation, 1 compte de service</td></tr>
+        <tr><th scope="row">Contrôleurs de domaine</th><td data-label="Contenu">Les 2 contrôleurs</td></tr>
+        <tr><th scope="row">Services</th><td data-label="Contenu">Direction 5, RH 5, Comptabilité 7, Bureau d'études 13, Commerce 15, Informatique 10, Support 10, Atelier 10</td></tr>
+        <tr><th scope="row">Ordinateurs</th><td data-label="Contenu">Postes fixes du siège, portables du siège, atelier</td></tr>
+        <tr><th scope="row">Serveurs</th><td data-label="Contenu">Les serveurs autres que les contrôleurs</td></tr>
+        <tr><th scope="row">Groupes</th><td data-label="Contenu">Groupes de personnes d'un côté, groupes de droits de l'autre</td></tr>
+        <tr><th scope="row">Désactivés</th><td data-label="Contenu">Les comptes des départs, avant suppression</td></tr>
+        </tbody></table></div>
+      </details>
+      <h3>Préparé, mais pas terminé</h3>
+      <p>Les bancs de test de l'atelier font tourner du matériel dont on ne maîtrise pas le logiciel. Nous avons prévu pour eux un annuaire séparé, avec une confiance à sens unique : nos techniciens y entrent, le banc n'entre pas chez nous. La machine et le script existent, la relation n'a pas été créée.</p>
+    </section>
+
+    <section id="strategies">
+      <p class="case-who mine">Ma partie</p>
+      <h2>18 stratégies, chacune contre un risque précis</h2>
+      <p>Une stratégie de groupe applique automatiquement un réglage à des postes ou à des utilisateurs. Il y en a 6 pour administrer, 9 pour sécuriser et 3 pour garder une trace. Chacune règle un seul sujet.</p>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Stratégie</th><th scope="col">Ce qu'elle fait</th><th scope="col">Risque couvert</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Sécurité des postes</th><td data-label="Ce qu'elle fait">Pare-feu et antivirus actifs, session verrouillée après 10 minutes</td><td data-label="Risque couvert">Logiciel malveillant, poste laissé ouvert</td></tr>
+        <tr><th scope="row">Clés USB</th><td data-label="Ce qu'elle fait">Stockage amovible refusé, sauf exception</td><td data-label="Risque couvert">Données emportées, clé infectée</td></tr>
+        <tr><th scope="row">LAPS</th><td data-label="Ce qu'elle fait">Un mot de passe administrateur local différent sur chaque machine, changé tous les 30 jours</td><td data-label="Risque couvert">Un seul mot de passe volé ouvre toutes les machines</td></tr>
+        <tr><th scope="row">Niveaux d'administration</th><td data-label="Ce qu'elle fait">Les comptes les plus puissants sont interdits sur les postes</td><td data-label="Risque couvert">Identifiants récupérés sur une machine ordinaire</td></tr>
+        <tr><th scope="row">BitLocker</th><td data-label="Ce qu'elle fait">Disque des portables chiffré</td><td data-label="Risque couvert">Portable perdu ou volé</td></tr>
+        <tr><th scope="row">Durcissement</th><td data-label="Ce qu'elle fait">Protocoles anciens coupés sur les contrôleurs</td><td data-label="Risque couvert">Failles connues sur les machines les plus sensibles</td></tr>
+        <tr><th scope="row">Clouds personnels</th><td data-label="Ce qu'elle fait">Synchronisation OneDrive personnelle bloquée</td><td data-label="Risque couvert">Documents de l'entreprise hors de contrôle</td></tr>
+        <tr><th scope="row">Lecteurs et dossiers</th><td data-label="Ce qu'elle fait">Lecteurs réseau connectés, Bureau et Documents enregistrés sur le serveur</td><td data-label="Risque couvert">Fichiers perdus avec le poste</td></tr>
+        <tr><th scope="row">Audit</th><td data-label="Ce qu'elle fait">Connexions, changements de groupes et accès aux dossiers sensibles journalisés</td><td data-label="Risque couvert">Une action que personne ne sait attribuer</td></tr>
+        </tbody></table></div>
+      <p>Lier une stratégie ne prouve pas qu'elle s'applique. Nous avons donc relevé l'état réel du poste de test et des contrôleurs. Quatre stratégies, dont BitLocker, sont prêtes mais sans machine concernée : la maquette n'a ni portable ni serveur membre.</p>
+      <h3>Nos réflexions</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">La question</th><th scope="col">Notre choix</th><th scope="col">Pourquoi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Peu de grosses stratégies, ou beaucoup de petites ?</th><td data-label="Notre choix">Une stratégie par sujet</td><td data-label="Pourquoi">On sait laquelle modifier, et on peut en retirer une sans toucher aux autres</td></tr>
+        <tr><th scope="row">Chiffrer tous les disques ?</th><td data-label="Notre choix">Seulement les portables</td><td data-label="Pourquoi">Ce sont eux qui sortent de l'entreprise</td></tr>
+        <tr><th scope="row">Tout journaliser ?</th><td data-label="Notre choix">Non : pour les fichiers, deux dossiers sensibles seulement</td><td data-label="Pourquoi">Tout surveiller remplirait le journal en quelques heures</td></tr>
+        <tr><th scope="row">Les mêmes règles de mot de passe pour tous ?</th><td data-label="Notre choix">Non, des règles à part pour les administrateurs et les comptes de service</td><td data-label="Pourquoi">Un compte puissant est bloqué après 3 essais, celui d'un salarié après 5</td></tr>
+        </tbody></table></div>
+      <details class="case-more"><summary>Voir les 18 stratégies</summary>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Famille</th><th scope="col">Stratégies</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Administration (6)</th><td data-label="Stratégies">Administrateurs des postes ; administrateurs des serveurs ; mises à jour des postes ; mises à jour des serveurs ; lecteurs réseau ; redirection du Bureau et des Documents</td></tr>
+        <tr><th scope="row">Sécurité (9)</th><td data-label="Stratégies">Sécurité des postes ; blocage USB ; LAPS ; niveaux d'administration ; BitLocker ; durcissement des contrôleurs ; blocage de l'invite de commandes ; blocage des clouds personnels ; comptes d'administration sans navigation</td></tr>
+        <tr><th scope="row">Audit (3)</th><td data-label="Stratégies">Contrôleurs ; serveurs ; postes</td></tr>
+        </tbody></table></div>
+      </details>
+    </section>
+
+    <section id="fichiers">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Un seul chemin pour tous les fichiers</h2>
+      <p>Les salariés passent par une adresse unique, qui ne nomme aucun serveur (DFS). Le jour où les fichiers changent de machine, leurs raccourcis continuent de fonctionner. Chacun ne voit que les dossiers qu'il peut ouvrir.</p>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Espace</th><th scope="col">Pour qui</th><th scope="col">Limite</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Dossier personnel</th><td data-label="Pour qui">Son propriétaire seul</td><td data-label="Limite">5 Go, bloquante</td></tr>
+        <tr><th scope="row">Dossier de service</th><td data-label="Pour qui">Le service, plus quelques lecteurs désignés</td><td data-label="Limite">100 Go, avec alerte</td></tr>
+        <tr><th scope="row">Projets</th><td data-label="Pour qui">Le Bureau d'études écrit ; Direction, Support et Atelier lisent</td><td data-label="Limite">200 Go, avec alerte</td></tr>
+        <tr><th scope="row">Échanges</th><td data-label="Pour qui">Deux services qui travaillent ensemble</td><td data-label="Limite">—</td></tr>
+        <tr><th scope="row">Commun</th><td data-label="Pour qui">Tout le monde</td><td data-label="Limite">100 Go, avec alerte</td></tr>
+        </tbody></table></div>
+      <p>Le serveur refuse aussi les extensions connues des rançongiciels, et garde trois versions par jour, à 7 h, 12 h et 17 h : un clic droit suffit pour retrouver un fichier écrasé.</p>
+      <h3>Nos réflexions</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">La question</th><th scope="col">Notre choix</th><th scope="col">Pourquoi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Régler les droits à deux endroits, partage et dossier ?</th><td data-label="Notre choix">Un seul : le dossier</td><td data-label="Pourquoi">Deux listes à tenir d'accord, c'est deux occasions de se tromper</td></tr>
+        <tr><th scope="row">Deux services doivent travailler ensemble ?</th><td data-label="Notre choix">On crée un dossier d'échange</td><td data-label="Pourquoi">Sinon, on ouvre un dossier « pour dépanner », et personne ne le referme</td></tr>
+        <tr><th scope="row">Que faire quand la limite est atteinte ?</th><td data-label="Notre choix">Bloquer pour un dossier personnel, prévenir pour un service</td><td data-label="Pourquoi">On n'arrête pas la comptabilité parce qu'un dossier est plein</td></tr>
+        <tr><th scope="row">L'informatique peut-elle tout lire ?</th><td data-label="Notre choix">Non, elle ne voit que son dossier</td><td data-label="Pourquoi">Un administrateur peut toujours se donner un droit : c'est pour cela que les dossiers sensibles sont journalisés</td></tr>
+        </tbody></table></div>
+      <details class="case-more"><summary>Voir qui accède à quoi</summary>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Dossier</th><th scope="col">Peut modifier</th><th scope="col">Peut lire</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Direction</th><td data-label="Peut modifier">Direction</td><td data-label="Peut lire">—</td></tr>
+        <tr><th scope="row">RH</th><td data-label="Peut modifier">RH</td><td data-label="Peut lire">Direction</td></tr>
+        <tr><th scope="row">RH, confidentiel</th><td data-label="Peut modifier">Responsables RH</td><td data-label="Peut lire">—</td></tr>
+        <tr><th scope="row">Comptabilité</th><td data-label="Peut modifier">Comptabilité</td><td data-label="Peut lire">Direction</td></tr>
+        <tr><th scope="row">Bureau d'études</th><td data-label="Peut modifier">Bureau d'études</td><td data-label="Peut lire">Direction</td></tr>
+        <tr><th scope="row">Commerce</th><td data-label="Peut modifier">Commerce</td><td data-label="Peut lire">Direction, Comptabilité, Support</td></tr>
+        <tr><th scope="row">Support</th><td data-label="Peut modifier">Support</td><td data-label="Peut lire">Bureau d'études, Commerce</td></tr>
+        <tr><th scope="row">Atelier</th><td data-label="Peut modifier">Atelier</td><td data-label="Peut lire">Direction, Bureau d'études</td></tr>
+        <tr><th scope="row">Informatique</th><td data-label="Peut modifier">Informatique</td><td data-label="Peut lire">—</td></tr>
+        <tr><th scope="row">Projets</th><td data-label="Peut modifier">Bureau d'études</td><td data-label="Peut lire">Direction, Support, Atelier</td></tr>
+        <tr><th scope="row">Notes de service</th><td data-label="Peut modifier">Direction</td><td data-label="Peut lire">Tous les autres</td></tr>
+        </tbody></table></div>
+      </details>
+    </section>
+
+    <section id="filtrage">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Tout est refusé, sauf ce qui est écrit</h2>
+      <p>On ne liste pas ce qui est interdit, on liste ce qui est permis. Le reste est refusé et noté dans un journal. Les règles utilisent des noms plutôt que des adresses : si un serveur change d'adresse, on corrige un seul endroit.</p>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Depuis</th><th scope="col">Vers</th><th scope="col">Pour</th><th scope="col">Résultat du test</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Poste RH</th><td data-label="Vers">Contrôleur</td><td data-label="Pour">Ouvrir ses fichiers</td><td data-label="Résultat du test">Autorisé</td></tr>
+        <tr><th scope="row">Poste RH</th><td data-label="Vers">Contrôleur</td><td data-label="Pour">Prendre la main à distance</td><td data-label="Résultat du test">Refusé</td></tr>
+        <tr><th scope="row">Poste RH</th><td data-label="Vers">Supervision</td><td data-label="Pour">Ouvrir la page web</td><td data-label="Résultat du test">Refusé</td></tr>
+        <tr><th scope="row">Supervision</th><td data-label="Vers">Contrôleur</td><td data-label="Pour">Relever les mesures</td><td data-label="Résultat du test">Autorisé</td></tr>
+        <tr><th scope="row">Supervision</th><td data-label="Vers">Contrôleur</td><td data-label="Pour">Ouvrir les fichiers</td><td data-label="Résultat du test">Refusé</td></tr>
+        <tr><th scope="row">Contrôleur de secours</th><td data-label="Vers">Internet</td><td data-label="Pour">Naviguer</td><td data-label="Résultat du test">Refusé</td></tr>
+        </tbody></table></div>
+      <p>Dix-huit essais de ce type ont été rejoués sur la maquette.</p>
+      <h3>Nos réflexions</h3>
+      <ul class="case-list">
+        <li><strong>La zone publique répond, elle n'appelle jamais.</strong> Un portail piraté ne doit pas pouvoir ouvrir une connexion vers l'intérieur.</li>
+        <li><strong>Personne n'ouvre de connexion vers la sauvegarde.</strong> C'est elle qui va chercher les données : un rançongiciel cherche les copies avant de chiffrer le reste.</li>
+        <li><strong>La supervision touche tout, donc elle est enfermée.</strong> Elle relève ses mesures, envoie ses alertes, et rien d'autre.</li>
+        <li><strong>Un réseau vide reste fermé.</strong> Aucun port n'est ouvert vers une machine qui n'existe pas encore.</li>
+      </ul>
+    </section>
+
+    <section id="supervision">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Prévenus avant les utilisateurs</h2>
+      <p>Zabbix surveille les deux contrôleurs, le pare-feu et lui-même. Il tourne dans quatre conteneurs Docker, que l'on peut recréer sur une machine neuve à partir d'un seul fichier. Les alertes arrivent sur la messagerie de l'équipe.</p>
+      <figure class="medium"><img src="neolink-zabbix.webp" width="500" height="378" loading="lazy" alt="Tableau de bord Zabbix : machines disponibles, services de l'annuaire en vert, processeur, trafic et disques"><figcaption>Le tableau de bord de la maquette : tous les services de l'annuaire sont en marche.</figcaption></figure>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Événement surveillé</th><th scope="col">Seuil</th><th scope="col">Pourquoi ce seuil</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Service de l'annuaire arrêté</th><td data-label="Seuil">Deux contrôles de suite</td><td data-label="Pourquoi ce seuil">Un simple redémarrage ne déclenche rien</td></tr>
+        <tr><th scope="row">Connexions ratées</th><td data-label="Seuil">Plus de 5 en 5 minutes</td><td data-label="Pourquoi ce seuil">Au-delà, ce n'est plus une faute de frappe</td></tr>
+        <tr><th scope="row">Aucune sauvegarde réussie</th><td data-label="Seuil">26 heures</td><td data-label="Pourquoi ce seuil">Une par jour, plus deux heures de marge</td></tr>
+        <tr><th scope="row">Disque bientôt plein</th><td data-label="Seuil">Moins de 7 jours restants</td><td data-label="Pourquoi ce seuil">Prévenir avant la panne</td></tr>
+        <tr><th scope="row">Machine injoignable</th><td data-label="Seuil">3 minutes</td><td data-label="Pourquoi ce seuil">Une micro-coupure ne compte pas</td></tr>
+        </tbody></table></div>
+      <p>Douze événements sont suivis en tout, chacun avec une raison. Une alerte sans raison finit par être ignorée.</p>
+      <h3>Nos réflexions</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">La question</th><th scope="col">Notre choix</th><th scope="col">Pourquoi</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Où installer la supervision ?</th><td data-label="Notre choix">Sur sa propre machine, dans son propre réseau</td><td data-label="Pourquoi">Elle ne doit pas tomber avec ce qu'elle surveille</td></tr>
+        <tr><th scope="row">Pourquoi des conteneurs ?</th><td data-label="Notre choix">Un rôle par conteneur</td><td data-label="Pourquoi">La page web a été arrêtée trois minutes : le moteur a continué d'alerter</td></tr>
+        <tr><th scope="row">Garder les alertes fournies ?</th><td data-label="Notre choix">Oui, et en ajouter 11 à nous</td><td data-label="Pourquoi">Un modèle standard ne sait pas que, chez NeoLink, un contrôleur porte aussi les fichiers</td></tr>
+        <tr><th scope="row">Surveiller aussi les postes ?</th><td data-label="Notre choix">Non</td><td data-label="Pourquoi">Trop d'alertes pour peu d'intérêt : les connexions ratées se voient déjà sur les contrôleurs</td></tr>
+        </tbody></table></div>
+      <details class="case-more"><summary>Voir les 12 événements surveillés</summary>
+      <ol class="case-list"><li>Annuaire arrêté</li><li>DNS arrêté</li><li>DHCP arrêté</li><li>Partage de fichiers ou réplication arrêtés</li><li>Échecs de connexion répétés</li><li>Disque système plein dans moins de 7 jours</li><li>Aucune sauvegarde réussie depuis 26 heures</li><li>Fichier témoin de la sauvegarde illisible</li><li>Interface de supervision inaccessible</li><li>Conteneur arrêté en erreur</li><li>Machine injoignable</li><li>Serveur redémarré</li></ol>
+      </details>
+      <p>Nous avons aussi fixé un objectif de disponibilité pour l'annuaire : 99,5 % par mois, soit environ 3 h 36 d'arrêt au plus.</p>
+    </section>
+
+    <section id="vpn">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Travailler de chez soi comme au bureau</h2>
+      <p>Pour entrer dans le réseau, il faut deux choses : un certificat installé sur l'ordinateur et le mot de passe du compte. Un mot de passe volé ne suffit donc pas.</p>
+      <ol class="case-flow">
+        <li><strong>Le pare-feu se présente</strong>le PC vérifie son certificat</li>
+        <li><strong>Le PC se présente</strong>le pare-feu vérifie le sien</li>
+        <li><strong>Le canal est chiffré</strong>en AES-256</li>
+        <li><strong>Le mot de passe part</strong>seulement à ce moment</li>
+      </ol>
+      <p>Testé sur la maquette : un commercial connecté de l'extérieur ne voit que les dossiers Commerce et Support. Retiré du groupe autorisé, il est refusé. Avec un nom différent de celui du certificat, il est refusé aussi.</p>
+      <h3>Pourquoi un certificat</h3>
+      <p>Un certificat est une carte d'identité numérique, signée par l'autorité de l'entreprise. Si un faussaire change une seule lettre du nom, la signature ne correspond plus. Il est remis en main propre, jamais par e-mail, car celui qui a le fichier a le badge.</p>
+      <h3>Nos réflexions : et si quelqu'un triche ?</h3>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Le cas</th><th scope="col">Ce que le système prévoit</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Un faux pare-feu</th><td data-label="Ce que le système prévoit">Il n'a pas la signature de l'autorité : le PC raccroche avant d'envoyer le mot de passe</td></tr>
+        <tr><th scope="row">Un mot de passe volé</th><td data-label="Ce que le système prévoit">Sans certificat, la connexion s'arrête</td></tr>
+        <tr><th scope="row">Un ordinateur volé</th><td data-label="Ce que le système prévoit">Son certificat est annulé, et il manque toujours le mot de passe</td></tr>
+        </tbody></table></div>
+      <p>Ces trois attaques ont été étudiées, pas jouées. Pour relier les deux sites, nous avons préféré un autre type de tunnel, IPsec, adapté à deux pare-feu fixes. OpenVPN convient mieux à un ordinateur qui se connecte de n'importe où.</p>
+    </section>
+
+    <section id="reprise">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>Continuer, ou savoir repartir</h2>
+      <p>Pour chaque type de données, nous avons posé deux questions : combien de travail peut-on perdre, et combien de temps peut-on attendre ? Les réponses fixent la fréquence des copies.</p>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Données</th><th scope="col">Perte maximale visée</th><th scope="col">Retour visé</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Critiques : comptabilité, RH, études</th><td data-label="Perte maximale visée">1 heure</td><td data-label="Retour visé">4 heures</td></tr>
+        <tr><th scope="row">Importantes : commerce, support, atelier</th><td data-label="Perte maximale visée">24 heures</td><td data-label="Retour visé">24 heures</td></tr>
+        <tr><th scope="row">Secondaires : dossiers personnels</th><td data-label="Perte maximale visée">24 heures</td><td data-label="Retour visé">72 heures</td></tr>
+        <tr><th scope="row">Annuaire, si un contrôleur tombe</th><td data-label="Perte maximale visée">Aucune</td><td data-label="Retour visé">Aucun arrêt</td></tr>
+        </tbody></table></div>
+      <p>Ce sont des objectifs. Sur la maquette, la continuité de l'annuaire est tenue et un fichier a été restauré à l'identique. Le retour en 4 heures après la perte complète des fichiers n'a pas été testé.</p>
+      <p>Le plan prévoit trois copies, sur deux supports, dont une hors du site. Il décrit aussi la marche à suivre pour un fichier effacé, un serveur perdu, un rançongiciel, un pare-feu en panne ou un siège inutilisable.</p>
+      <h3>Nos réflexions : combien coûte un arrêt ?</h3>
+      <p>Pour savoir quel effort est raisonnable, nous avons estimé le coût d'une heure d'arrêt complet : environ 3 000 €. Le calcul compte 75 salaires à 30 € de l'heure, notre hypothèse, plus 750 € de marge perdue. C'est un ordre de grandeur, pas une mesure.</p>
+      <p>Il explique pourquoi tout n'a pas le même délai : plus on veut repartir vite, plus c'est cher. La comptabilité passe avant les dossiers personnels.</p>
+            <details class="case-more"><summary>Voir les scénarios de reprise</summary>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Scénario</th><th scope="col">Ce qu'on fait</th><th scope="col">Délai visé</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Fichier effacé</th><td data-label="Ce qu'on fait">Version précédente, sinon copie de la nuit</td><td data-label="Délai visé">5 minutes à 1 heure</td></tr>
+        <tr><th scope="row">Un contrôleur en panne</th><td data-label="Ce qu'on fait">L'autre continue</td><td data-label="Délai visé">Aucun arrêt</td></tr>
+        <tr><th scope="row">Serveur de fichiers perdu</th><td data-label="Ce qu'on fait">Nouvelle machine, données critiques d'abord</td><td data-label="Délai visé">4 h, 24 h ou 72 h</td></tr>
+        <tr><th scope="row">Rançongiciel</th><td data-label="Ce qu'on fait">Isoler, trouver l'entrée, réinstaller, restaurer une copie saine</td><td data-label="Délai visé">24 à 72 heures</td></tr>
+        <tr><th scope="row">Pare-feu en panne</th><td data-label="Ce qu'on fait">Matériel de rechange, dernière configuration</td><td data-label="Délai visé">2 heures</td></tr>
+        <tr><th scope="row">Siège inutilisable</th><td data-label="Ce qu'on fait">Serveurs loués, restauration à distance, VPN</td><td data-label="Délai visé">48 heures pour le critique</td></tr>
+        </tbody></table></div>
+      </details>
+    </section>
+
+    <section id="scripts">
+      <p class="case-who">Travail de l'équipe</p>
+      <h2>12 scripts pour ne plus tout faire à la main</h2>
+      <p>Onze scripts PowerShell et un script Bash. Ils sont commentés, peuvent être relancés, et ont un mode simulation qui montre les changements avant de les faire.</p>
+      <ul class="case-list">
+        <li><strong>Annuaire :</strong> créer l'arborescence, les groupes, les comptes, les délégations et les stratégies.</li>
+        <li><strong>Départs :</strong> désactiver le compte le jour même, puis l'effacer 90 jours plus tard.</li>
+        <li><strong>Contrôle :</strong> lister chaque mois les administrateurs et les comptes inutilisés.</li>
+        <li><strong>Fichiers :</strong> créer les dossiers personnels, les quotas et le chemin unique.</li>
+        <li><strong>Sauvegarde et supervision :</strong> copier les partages et l'état de l'annuaire, vérifier que Zabbix fonctionne.</li>
+      </ul>
+      <details class="case-more"><summary>Voir les 12 scripts</summary>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Script</th><th scope="col">Le besoin</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Arborescence</th><td data-label="Le besoin">Des branches qui reflètent l'entreprise, protégées contre l'effacement</td></tr>
+        <tr><th scope="row">Groupes</th><td data-label="Le besoin">Des droits donnés à des groupes, pas à des personnes</td></tr>
+        <tr><th scope="row">Utilisateurs</th><td data-label="Le besoin">Une arrivée complète en une commande, depuis la liste des RH</td></tr>
+        <tr><th scope="row">Délégations</th><td data-label="Le besoin">Un technicien qui débloque un compte sans être administrateur</td></tr>
+        <tr><th scope="row">Stratégies</th><td data-label="Le besoin">Les mêmes stratégies, recréables à l'identique</td></tr>
+        <tr><th scope="row">Espaces utilisateurs</th><td data-label="Le besoin">Dossiers personnels, quotas et droits des dossiers sensibles</td></tr>
+        <tr><th scope="row">Départ</th><td data-label="Le besoin">Un compte fermé le jour du départ</td></tr>
+        <tr><th scope="row">Rapport d'audit</th><td data-label="Le besoin">Savoir qui est administrateur et quels comptes dorment</td></tr>
+        <tr><th scope="row">Chemin unique</th><td data-label="Le besoin">Une adresse de partage qui survit au changement de serveur</td></tr>
+        <tr><th scope="row">Sauvegarde de l'annuaire</th><td data-label="Le besoin">Retrouver une stratégie ou un groupe modifié par erreur</td></tr>
+        <tr><th scope="row">Sauvegarde des partages</th><td data-label="Le besoin">Retrouver un fichier effacé</td></tr>
+        <tr><th scope="row">Contrôle de la supervision</th><td data-label="Le besoin">Savoir que Zabbix fonctionne vraiment</td></tr>
+        </tbody></table></div>
+      </details>
+    </section>
+
+    <section id="resultats">
+      
+      <h2>Ce que nous avons vérifié</h2>
+      <div class="case-table" tabindex="0"><table>
+        <thead><tr><th scope="col">Essai</th><th scope="col">Ce qui s'est passé</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Le service DNS est arrêté sur un contrôleur</th><td data-label="Ce qui s'est passé">L'autre a pris le relais. L'alerte est partie en 47 secondes</td></tr>
+        <tr><th scope="row">La page de supervision est arrêtée</th><td data-label="Ce qui s'est passé">Alerte en 8 secondes, et la surveillance a continué</td></tr>
+        <tr><th scope="row">Des connexions ratées se répètent</th><td data-label="Ce qui s'est passé">Pas un essai : une vraie alerte, dont la cause a été trouvée et corrigée en 13 minutes</td></tr>
+        <tr><th scope="row">Un fichier est effacé</th><td data-label="Ce qui s'est passé">Restauré à l'identique</td></tr>
+        <tr><th scope="row">Un commercial se connecte de l'extérieur</th><td data-label="Ce qui s'est passé">Il ne voit que ses dossiers</td></tr>
+        <tr><th scope="row">Les scripts de l'annuaire sont relancés</th><td data-label="Ce qui s'est passé">Aucun écart avec ce qu'ils décrivent</td></tr>
+        </tbody></table></div>
+      <h3>Ce que je retiens</h3>
+      <p>Une maquette n'est pas une production. Pour passer à une vraie entreprise, il faudrait d'abord une copie des sauvegardes hors du site, un second pare-feu et des serveurs séparés pour les fichiers et les certificats. Nous l'avons écrit dans nos livrables, avec l'ordre des priorités.</p>
+    </section>
+
+    <div class="case-end">
+      <a href="../#projects" class="btn btn-primary">Voir les autres projets</a>
+      <a href="../#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Arthur Duret</span>
+    <span>Bouc-Bel-Air · Aix-en-Provence</span>
+    <a href="../mentions-legales.html">Mentions légales</a>
+  </footer>
+</body>
+</html>
